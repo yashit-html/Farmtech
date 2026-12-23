@@ -5,3 +5,6 @@ function showFeature(featureName) {
 
     message.textContent = featureName + " is coming soon to FarmTech!";
 }
+function showMessage(feature) {
+    alert("Welcome to FarmTech! You selected: " + feature);
+}
