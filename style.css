@@ -1,94 +1,98 @@
 
-/* FARMTECH - MAIN DESIGN */
+/* =================================
+   FARMTECH - MAIN DESIGN
+================================= */
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f1f7f1;
-    color: #243b2b;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f8f3;
+    color: #333;
+    text-align: center;
 }
+
 
 /* HEADER */
 
 header {
     background-color: #17492f;
     color: white;
-    text-align: center;
-    padding: 35px 15px;
+    padding: 25px 15px;
 }
 
 header h1 {
-    font-size: 38px;
-    margin-bottom: 10px;
+    margin: 0;
+    font-size: 32px;
 }
 
 header p {
-    font-size: 16px;
+    margin-bottom: 0;
 }
 
-/* MAIN CONTENT */
+
+/* MAIN AREA */
 
 main {
-    text-align: center;
-    padding: 40px 20px;
+    padding: 25px 15px;
+    min-height: 65vh;
 }
 
-main h2 {
-    font-size: 28px;
-    margin-bottom: 12px;
-}
 
-main p {
-    margin-bottom: 25px;
-}
-
-/* FEATURE BUTTONS */
+/* DASHBOARD BUTTONS */
 
 .features {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 15px;
-    max-width: 650px;
-    margin: auto;
+    margin: 25px auto;
+    max-width: 800px;
 }
 
 .features button {
-    background-color: #ffffff;
-    color: #17492f;
-    border: 2px solid #d4e5d5;
-    border-radius: 12px;
-    padding: 25px 10px;
+    background-color: #17492f;
+    color: white;
+    border: none;
+    padding: 16px 22px;
+    border-radius: 9px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 .features button:hover {
-    background-color: #dceedd;
+    background-color: #287447;
+    transform: translateY(-2px);
 }
+
+
+/* GENERAL BUTTONS */
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
 
 /* FOOTER */
 
 footer {
     background-color: #17492f;
     color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 35px;
+    padding: 15px;
+    margin-top: 30px;
 }
 
-@media (max-width: 480px) {
-    .features {
-        grid-template-columns: 1fr;
-    }
-}
 
-/* FARMTECH - CROP DASHBOARD DESIGN */
+/* =================================
+   CROP MONITORING DESIGN
+================================= */
 
 .crop-dashboard {
     background-color: #ffffff;
@@ -131,7 +135,7 @@ footer {
     padding: 14px 22px;
     font-size: 15px;
     font-weight: bold;
-    cursor: pointer;
+    margin: 8px;
 }
 
 .crop-dashboard button:hover {
@@ -150,18 +154,10 @@ footer {
     min-height: 20px;
 }
 
-@media (max-width: 480px) {
-    .crop-dashboard {
-        padding: 22px 15px;
-        margin: 25px 10px;
-    }
 
-    .crop-dashboard button {
-        width: 100%;
-    }
-}
-
-/* FARMTECH SIGN IN DESIGN */
+/* =================================
+   SIGN IN AND CREATE ACCOUNT
+================================= */
 
 .auth-card {
     background: white;
@@ -170,7 +166,7 @@ footer {
     padding: 30px;
     border-radius: 15px;
     border: 2px solid #d4e5d5;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .auth-card h2 {
@@ -207,7 +203,6 @@ footer {
     padding: 13px;
     border: none;
     border-radius: 8px;
-    cursor: pointer;
     font-weight: bold;
 }
 
@@ -215,15 +210,79 @@ footer {
     background: #287447;
 }
 
+
+/* =================================
+   WEATHER MONITORING DESIGN
+================================= */
+
+#weather-information {
+    background-color: #edf6ed;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 12px;
+    text-align: left;
+}
+
+#weather-information h3 {
+    color: #17492f;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+#weather-information p {
+    color: #45664d;
+    margin-bottom: 15px;
+}
+
+
+/* =================================
+   SCREEN VISIBILITY
+================================= */
+
 #dashboard-screen[hidden],
 #signup-screen[hidden],
-#signin-screen[hidden] {
+#signin-screen[hidden],
+#crop-screen[hidden],
+#weather-screen[hidden] {
     display: none;
 }
 
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
 @media (max-width: 480px) {
+
+    main {
+        padding: 15px 10px;
+    }
+
     .auth-card {
         margin: 25px 10px;
         padding: 22px;
     }
+
+    .crop-dashboard {
+        padding: 22px 15px;
+        margin: 25px 5px;
+    }
+
+    .crop-dashboard button {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .features {
+        flex-direction: column;
+    }
+
+    .features button {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
 }
