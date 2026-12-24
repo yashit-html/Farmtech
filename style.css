@@ -87,3 +87,76 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* FARMTECH - CROP DASHBOARD DESIGN */
+
+.crop-dashboard {
+    background-color: #ffffff;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px 20px;
+    border: 2px solid #d4e5d5;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.crop-dashboard h2 {
+    color: #17492f;
+    margin-bottom: 15px;
+}
+
+.crop-dashboard p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+#crop-select {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 15px auto;
+    padding: 13px;
+    border: 2px solid #b8d5bc;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #f7fbf7;
+    color: #17492f;
+}
+
+.crop-dashboard button {
+    background-color: #17492f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.crop-dashboard button:hover {
+    background-color: #287447;
+}
+
+#crop-information {
+    background-color: #edf6ed;
+    color: #17492f;
+    padding: 18px;
+    margin-top: 22px;
+    border-radius: 10px;
+    line-height: 1.7;
+    font-size: 16px;
+    text-align: left;
+    min-height: 20px;
+}
+
+@media (max-width: 480px) {
+    .crop-dashboard {
+        padding: 22px 15px;
+        margin: 25px 10px;
+    }
+
+    .crop-dashboard button {
+        width: 100%;
+    }
+}
