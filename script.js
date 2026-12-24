@@ -88,3 +88,23 @@ function demoCreateAccount(event) {
 
     document.getElementById("signin-screen").hidden = false;
 }
+// OPEN CROP MONITORING CENTRE
+
+function showCropDashboard() {
+
+    document.getElementById("dashboard-screen").hidden = true;
+
+    document.getElementById("crop-screen").hidden = false;
+
+}
+
+
+// RETURN TO MAIN DASHBOARD
+
+function showDashboard() {
+
+    document.getElementById("crop-screen").hidden = true;
+
+    document.getElementById("dashboard-screen").hidden = false;
+
+}
