@@ -100,11 +100,17 @@ function showCropDashboard() {
 
 
 // RETURN TO MAIN DASHBOARD
+function showCropDashboard() {
 
-function showDashboard() {
+    const dashboard = document.getElementById("dashboard-screen");
+    const cropScreen = document.getElementById("crop-screen");
 
-    document.getElementById("crop-screen").hidden = true;
+    if (!dashboard || !cropScreen) {
+        alert("Crop Monitoring screen not found!");
+        return;
+    }
 
-    document.getElementById("dashboard-screen").hidden = false;
+    dashboard.hidden = true;
+    cropScreen.hidden = false;
 
 }
