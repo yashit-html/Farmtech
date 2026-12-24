@@ -82,39 +82,49 @@
     </section>
 
 
-    <!-- FARMTECH DASHBOARD -->
+<!-- FARMTECH DASHBOARD -->
 
-    <section id="dashboard-screen" hidden>
+<section id="dashboard-screen" hidden>
 
-        <h2>Welcome to FarmTech!</h2>
-        <p>Technology for a better farming future.</p>
+    <h2>Welcome to FarmTech!</h2>
+    <p>Technology for a better farming future.</p>
 
-        <div class="features">
-             <button onclick="showCropDashboard()">
-                 🌾Crop Monitoring
-             </button>
+    <div class="features">
 
-            <button onclick="showFeature('Smart Irrigation')">
-                💧 Smart Irrigation
-            </button>
+        <button onclick="showCropDashboard()">
+            🌾 Crop Monitoring
+        </button>
 
-            <button onclick="showFeature('Weather Updates')">
-                🌦️ Weather Updates
-            </button>
+        <button onclick="showFeature('Smart Irrigation')">
+            💧 Smart Irrigation
+        </button>
 
-            <button onclick="showFeature('Farm Assistant')">
-                🤖 Farm Assistant
-            </button>
+        <button onclick="showFeature('Weather Updates')">
+            🌦️ Weather Updates
+        </button>
 
-        </div>
+        <button onclick="showFeature('Farm Assistant')">
+            🤖 Farm Assistant
+        </button>
 
-        <p id="feature-message"></p>
+    </div>
 
-       <div id="crop-screen" hidden>
+    <p id="feature-message"></p>
+
+    <button onclick="showSignIn()">
+        Sign Out
+    </button>
+
+</section>
+
+
+<!-- CROP MONITORING SCREEN -->
+
+<section id="crop-screen" hidden>
 
     <div class="crop-dashboard">
 
-        <h2>🌱 Crop Monitoring Centre</h2>
+        <h2>🌾 Crop Monitoring Centre</h2>
 
         <p>Select your crop to view useful farming information.</p>
 
@@ -138,7 +148,8 @@
 
     </div>
 
-</div>
+</section>
+
 
         <button onclick="showSignIn()">
             Sign Out
