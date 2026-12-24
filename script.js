@@ -34,3 +34,57 @@ function showCropInfo() {
         information.textContent = crops[crop];
     }
 }
+
+// FARMTECH SIGN IN SYSTEM
+// Demonstration only - not real authentication.
+
+// SHOW SIGN IN SCREEN
+
+function showSignIn() {
+
+    document.getElementById("signin-screen").hidden = false;
+
+    document.getElementById("signup-screen").hidden = true;
+
+    document.getElementById("dashboard-screen").hidden = true;
+}
+
+
+// SHOW CREATE ACCOUNT SCREEN
+
+function showCreateAccount() {
+
+    document.getElementById("signin-screen").hidden = true;
+
+    document.getElementById("signup-screen").hidden = false;
+
+    document.getElementById("dashboard-screen").hidden = true;
+}
+
+
+// DEMONSTRATION SIGN IN
+
+function demoSignIn(event) {
+
+    event.preventDefault();
+
+    document.getElementById("signin-screen").hidden = true;
+
+    document.getElementById("signup-screen").hidden = true;
+
+    document.getElementById("dashboard-screen").hidden = false;
+}
+
+
+// DEMONSTRATION ACCOUNT CREATION
+
+function demoCreateAccount(event) {
+
+    event.preventDefault();
+
+    alert("Demo account form completed! You can now try the Sign In screen.");
+
+    document.getElementById("signup-screen").hidden = true;
+
+    document.getElementById("signin-screen").hidden = false;
+}
