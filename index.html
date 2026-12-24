@@ -37,6 +37,29 @@
     </button>
 </div>
         <p id="feature-message"></p>
+ <!-- CROP MONITORING DASHBOARD -->
+
+<section class="crop-dashboard">
+
+    <h2>🌾 Crop Monitoring Centre</h2>
+
+    <p>Select a crop to explore its farming information.</p>
+
+    <select id="crop-select">
+        <option value="">Choose a crop</option>
+        <option value="Wheat">Wheat</option>
+        <option value="Rice">Rice</option>
+        <option value="Cotton">Cotton</option>
+        <option value="Maize">Maize</option>
+    </select>
+
+    <button onclick="showCropInfo()">
+        View Crop Information
+    </button>
+
+    <div id="crop-information"></div>
+
+</section>  
     </main>
 
     <footer>
