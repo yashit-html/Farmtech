@@ -160,3 +160,70 @@ footer {
         width: 100%;
     }
 }
+
+/* FARMTECH SIGN IN DESIGN */
+
+.auth-card {
+    background: white;
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #d4e5d5;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.auth-card h2 {
+    color: #17492f;
+    margin-bottom: 12px;
+}
+
+.auth-card p {
+    margin: 15px 0;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-card label {
+    text-align: left;
+    font-weight: bold;
+}
+
+.auth-card input {
+    padding: 13px;
+    border: 2px solid #b8d5bc;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 100%;
+}
+
+.auth-card button {
+    background: #17492f;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.auth-card button:hover {
+    background: #287447;
+}
+
+#dashboard-screen[hidden],
+#signup-screen[hidden],
+#signin-screen[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        margin: 25px 10px;
+        padding: 22px;
+    }
+}
