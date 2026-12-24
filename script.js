@@ -1,14 +1,85 @@
+
 // FARMTECH - JAVASCRIPT
 
+
+// DASHBOARD FEATURE MESSAGES
+
 function showFeature(featureName) {
+
     const message = document.getElementById("feature-message");
 
-    message.textContent = featureName + " is coming soon to FarmTech!";
+    message.textContent =
+        featureName + " is coming soon to FarmTech!";
+
 }
-function showMessage(feature) {
-    alert("Welcome to FarmTech! You selected: " + feature);
+
+
+// SIGN IN SCREEN
+
+function showSignIn() {
+
+    document.getElementById("signin-screen").hidden = false;
+    document.getElementById("signup-screen").hidden = true;
+    document.getElementById("dashboard-screen").hidden = true;
+    document.getElementById("crop-screen").hidden = true;
+    document.getElementById("weather-screen").hidden = true;
+
 }
-// CROP MONITORING FUNCTION
+
+
+// CREATE ACCOUNT SCREEN
+
+function showCreateAccount() {
+
+    document.getElementById("signin-screen").hidden = true;
+    document.getElementById("signup-screen").hidden = false;
+    document.getElementById("dashboard-screen").hidden = true;
+    document.getElementById("crop-screen").hidden = true;
+    document.getElementById("weather-screen").hidden = true;
+
+}
+
+
+// DEMONSTRATION SIGN IN
+
+function demoSignIn(event) {
+
+    event.preventDefault();
+
+    document.getElementById("signin-screen").hidden = true;
+    document.getElementById("signup-screen").hidden = true;
+    document.getElementById("dashboard-screen").hidden = false;
+    document.getElementById("crop-screen").hidden = true;
+    document.getElementById("weather-screen").hidden = true;
+
+}
+
+
+// DEMONSTRATION ACCOUNT CREATION
+
+function demoCreateAccount(event) {
+
+    event.preventDefault();
+
+    alert("Demo account form completed! You can now try the Sign In screen.");
+
+    showSignIn();
+
+}
+
+
+// CROP MONITORING CENTRE
+
+function showCropDashboard() {
+
+    document.getElementById("dashboard-screen").hidden = true;
+    document.getElementById("crop-screen").hidden = false;
+    document.getElementById("weather-screen").hidden = true;
+
+}
+
+
+// CROP INFORMATION
 
 function showCropInfo() {
 
@@ -29,79 +100,26 @@ function showCropInfo() {
     };
 
     if (crop === "") {
+
         information.textContent = "Please select a crop first.";
+
     } else {
+
         information.textContent = crops[crop];
-    }
-}
 
-// FARMTECH SIGN IN SYSTEM
-// Demonstration only - not real authentication.
-
-// SHOW SIGN IN SCREEN
-
-function showSignIn() {
-
-    document.getElementById("signin-screen").hidden = false;
-
-    document.getElementById("signup-screen").hidden = true;
-
-    document.getElementById("dashboard-screen").hidden = true;
-}
-
-
-// SHOW CREATE ACCOUNT SCREEN
-
-function showCreateAccount() {
-
-    document.getElementById("signin-screen").hidden = true;
-
-    document.getElementById("signup-screen").hidden = false;
-
-    document.getElementById("dashboard-screen").hidden = true;
-}
-
-
-// DEMONSTRATION SIGN IN
-
-function demoSignIn(event) {
-
-    event.preventDefault();
-
-    document.getElementById("signin-screen").hidden = true;
-
-    document.getElementById("signup-screen").hidden = true;
-
-    document.getElementById("dashboard-screen").hidden = false;
-}
-
-
-// DEMONSTRATION ACCOUNT CREATION
-
-function demoCreateAccount(event) {
-
-    event.preventDefault();
-
-    alert("Demo account form completed! You can now try the Sign In screen.");
-
-    document.getElementById("signup-screen").hidden = true;
-
-    document.getElementById("signin-screen").hidden = false;
-}
-// OPEN CROP MONITORING CENTRE
-
-function showCropDashboard() {
-
-    const dashboard = document.getElementById("dashboard-screen");
-    const cropScreen = document.getElementById("crop-screen");
-
-    if (!dashboard || !cropScreen) {
-        alert("Crop Monitoring screen not found!");
-        return;
     }
 
-    dashboard.hidden = true;
-    cropScreen.hidden = false;
+}
+
+
+// WEATHER MONITORING CENTRE
+
+function showWeatherDashboard() {
+
+    document.getElementById("dashboard-screen").hidden = true;
+    document.getElementById("crop-screen").hidden = true;
+    document.getElementById("weather-screen").hidden = false;
+
 }
 
 
@@ -110,7 +128,7 @@ function showCropDashboard() {
 function showDashboard() {
 
     document.getElementById("crop-screen").hidden = true;
-
+    document.getElementById("weather-screen").hidden = true;
     document.getElementById("dashboard-screen").hidden = false;
 
 }
