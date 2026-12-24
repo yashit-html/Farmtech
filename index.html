@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FarmTech - Smart Farming</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -27,12 +28,10 @@
         <form onsubmit="demoSignIn(event)">
 
             <label>Email Address</label>
-            <input type="email" id="login-email"
-                   placeholder="Enter your email" required>
+            <input type="email" placeholder="Enter your email" required>
 
             <label>Password</label>
-            <input type="password" id="login-password"
-                   placeholder="Enter your password" required>
+            <input type="password" placeholder="Enter your password" required>
 
             <button type="submit">Sign In</button>
 
@@ -40,9 +39,9 @@
 
         <p>New to FarmTech?</p>
 
-       <button type="button" onclick="showCreateAccount()">
-    Create Account
-</button>
+        <button type="button" onclick="showCreateAccount()">
+            Create Account
+        </button>
 
     </section>
 
@@ -57,17 +56,14 @@
         <form onsubmit="demoCreateAccount(event)">
 
             <label>Full Name</label>
-            <input type="text" id="signup-name"
-                   placeholder="Enter your name" required>
+            <input type="text" placeholder="Enter your name" required>
 
             <label>Email Address</label>
-            <input type="email" id="signup-email"
-                   placeholder="Enter your email" required>
+            <input type="email" placeholder="Enter your email" required>
 
             <label>Password</label>
-            <input type="password" id="signup-password"
-                   placeholder="Create a password"
-                   minlength="8" required>
+            <input type="password" minlength="8"
+                   placeholder="Create a password" required>
 
             <button type="submit">Create Account</button>
 
@@ -75,92 +71,125 @@
 
         <p>Already have an account?</p>
 
-        <button onclick="showSignIn()">
+        <button type="button" onclick="showSignIn()">
             Back to Sign In
         </button>
 
     </section>
 
 
-<!-- FARMTECH DASHBOARD -->
+    <!-- FARMTECH DASHBOARD -->
 
-<section id="dashboard-screen" hidden>
+    <section id="dashboard-screen" hidden>
 
-    <h2>Welcome to FarmTech!</h2>
-    <p>Technology for a better farming future.</p>
+        <h2>Welcome to FarmTech!</h2>
+        <p>Technology for a better farming future.</p>
 
-    <div class="features">
+        <div class="features">
 
-        <button onclick="showCropDashboard()">
-            🌾 Crop Monitoring
-        </button>
+            <button type="button" onclick="showCropDashboard()">
+                🌾 Crop Monitoring
+            </button>
 
-     <button onclick="showWeatherDashboard()"> 
-                 🌦️ Weather Updates
-             </button>
+            <button type="button" onclick="showFeature('Smart Irrigation')">
+                💧 Smart Irrigation
+            </button>
 
-        <button onclick="showFeature('Weather Updates')">
-            🌦️ Weather Updates
-        </button>
+            <button type="button" onclick="showWeatherDashboard()">
+                🌦️ Weather Updates
+            </button>
 
-        <button onclick="showFeature('Farm Assistant')">
-            🤖 Farm Assistant
-        </button>
+            <button type="button" onclick="showFeature('Farm Assistant')">
+                🤖 Farm Assistant
+            </button>
 
-    </div>
+        </div>
 
-    <p id="feature-message"></p>
+        <p id="feature-message"></p>
 
-    <button onclick="showSignIn()">
-        Sign Out
-    </button>
-
-</section>
-
-
-<!-- CROP MONITORING SCREEN -->
-
-<section id="crop-screen" hidden>
-
-    <div class="crop-dashboard">
-
-        <h2>🌾 Crop Monitoring Centre</h2>
-
-        <p>Select your crop to view useful farming information.</p>
-
-        <select id="crop-select">
-            <option value="">Select a crop</option>
-            <option value="Wheat">Wheat</option>
-            <option value="Rice">Rice</option>
-            <option value="Cotton">Cotton</option>
-            <option value="Maize">Maize</option>
-        </select>
-
-        <button onclick="showCropInfo()">
-            View Crop Information
-        </button>
-
-        <div id="crop-information"></div>
-
- <button type="button" onclick="showDashboard()">
-                ← Back to Dashboard
-        </button>
-    </div>
-
-</section>
-
-
-        <button onclick="showSignIn()">
+        <button type="button" onclick="showSignIn()">
             Sign Out
         </button>
 
     </section>
 
+
+    <!-- CROP MONITORING SCREEN -->
+
+    <section id="crop-screen" hidden>
+
+        <div class="crop-dashboard">
+
+            <h2>🌾 Crop Monitoring Centre</h2>
+
+            <p>Select your crop to view useful farming information.</p>
+
+            <select id="crop-select">
+
+                <option value="">Select a crop</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Rice">Rice</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Maize">Maize</option>
+
+            </select>
+
+            <button type="button" onclick="showCropInfo()">
+                View Crop Information
+            </button>
+
+            <div id="crop-information"></div>
+
+            <button type="button" onclick="showDashboard()">
+                ← Back to Dashboard
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- WEATHER MONITORING SCREEN -->
+
+    <section id="weather-screen" hidden>
+
+        <div class="crop-dashboard">
+
+            <h2>🌦️ Weather Monitoring Centre</h2>
+
+            <p>Weather information to support Indian farmers.</p>
+
+            <div id="weather-information">
+
+                <h3>🌡️ Temperature</h3>
+                <p>Live weather data coming soon.</p>
+
+                <h3>💧 Humidity</h3>
+                <p>Live weather data coming soon.</p>
+
+                <h3>🌧️ Rainfall</h3>
+                <p>Weather updates coming soon.</p>
+
+                <h3>☁️ Weather Conditions</h3>
+                <p>Weather conditions coming soon.</p>
+
+            </div>
+
+            <button type="button" onclick="showDashboard()">
+                ← Back to Dashboard
+            </button>
+
+        </div>
+
+    </section>
+
 </main>
+
 
 <footer>
     <p>FarmTech | Built for Indian Agriculture 🇮🇳</p>
 </footer>
+
 
 <script src="script.js"></script>
 
