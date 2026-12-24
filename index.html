@@ -4,70 +4,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>FarmTech - Smart Farming</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+    <!-- HEADER -->
 
     <header>
         <h1>🌱 FarmTech</h1>
         <p>Smarter Farming. Stronger India.</p>
     </header>
 
+
+    <!-- MAIN CONTENT -->
+
     <main>
+
         <h2>Welcome to FarmTech!</h2>
+
         <p>Technology for a better farming future.</p>
 
-       <div class="features">
-    <button onclick="showMessage('Crop Monitoring')">
-        🌾 Crop Monitoring
-         <!-- CROP MONITORING DASHBOARD -->
 
-<section class="crop-dashboard">
+        <!-- MAIN FEATURE BUTTONS -->
 
-    <h2>🌾 Crop Monitoring Centre</h2>
+        <div class="features">
 
-    <p>Select a crop to explore its farming information.</p>
+            <button onclick="showMessage('Crop Monitoring')">
+                🌾 Crop Monitoring
+            </button>
 
-    <select id="crop-select">
-        <option value="">Choose a crop</option>
-        <option value="Wheat">Wheat</option>
-        <option value="Rice">Rice</option>
-        <option value="Cotton">Cotton</option>
-        <option value="Maize">Maize</option>
-    </select>
+            <button onclick="showMessage('Smart Irrigation')">
+                💧 Smart Irrigation
+            </button>
 
-    <button onclick="showCropInfo()">
-        View Crop Information
-    </button>
+            <button onclick="showMessage('Weather Updates')">
+                🌦️ Weather Updates
+            </button>
 
-    <div id="crop-information"></div>
+            <button onclick="showMessage('Farm Assistant')">
+                🤖 Farm Assistant
+            </button>
 
-</section>  
-    </button>
+        </div>
 
-    <button onclick="showMessage('Smart Irrigation')">
-        💧 Smart Irrigation
-    </button>
 
-    <button onclick="showMessage('Weather Updates')">
-        🌦️ Weather Updates
-    </button>
+        <!-- FEATURE MESSAGE -->
 
-    <button onclick="showMessage('Farm Assistant')">
-        🤖 Farm Assistant
-    </button>
-</div>
         <p id="feature-message"></p>
 
+
+        <!-- CROP MONITORING DASHBOARD -->
+
+        <section class="crop-dashboard">
+
+            <h2>🌾 Crop Monitoring Centre</h2>
+
+            <p>
+                Select a crop to explore its farming information.
+            </p>
+
+            <select id="crop-select">
+
+                <option value="">Choose a crop</option>
+
+                <option value="Wheat">Wheat</option>
+
+                <option value="Rice">Rice</option>
+
+                <option value="Cotton">Cotton</option>
+
+                <option value="Maize">Maize</option>
+
+            </select>
+
+
+            <button onclick="showCropInfo()">
+                View Crop Information
+            </button>
+
+
+            <div id="crop-information"></div>
+
+        </section>
+
     </main>
+
+
+    <!-- FOOTER -->
 
     <footer>
         <p>FarmTech | Built for Indian Agriculture 🇮🇳</p>
     </footer>
 
-<script src="script.js"></script>
+
+    <!-- JAVASCRIPT CONNECTION -->
+
+    <script src="script.js"></script>
 
 </body>
 </html>
