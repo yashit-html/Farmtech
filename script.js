@@ -92,16 +92,6 @@ function demoCreateAccount(event) {
 
 function showCropDashboard() {
 
-    document.getElementById("dashboard-screen").hidden = true;
-
-    document.getElementById("crop-screen").hidden = false;
-
-}
-
-
-// RETURN TO MAIN DASHBOARD
-function showCropDashboard() {
-
     const dashboard = document.getElementById("dashboard-screen");
     const cropScreen = document.getElementById("crop-screen");
 
@@ -112,5 +102,15 @@ function showCropDashboard() {
 
     dashboard.hidden = true;
     cropScreen.hidden = false;
+}
+
+
+// RETURN TO MAIN DASHBOARD
+
+function showDashboard() {
+
+    document.getElementById("crop-screen").hidden = true;
+
+    document.getElementById("dashboard-screen").hidden = false;
 
 }
