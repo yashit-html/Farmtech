@@ -4,106 +4,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>FarmTech - Smart Farming</title>
-
-      <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
-   <body>
+<body>
 
-    <!-- HEADER -->
+<header>
+    <h1>🌱 FarmTech</h1>
+    <p>Smarter Farming. Stronger India.</p>
+</header>
 
-    <header>
-        <h1>🌱 FarmTech</h1>
-        <p>Smarter Farming. Stronger India.</p>
-    </header>
+<main>
+
+    <!-- SIGN IN SCREEN -->
+
+    <section id="signin-screen" class="auth-card">
+
+        <h2>Welcome Back!</h2>
+        <p>Sign in to your FarmTech account.</p>
+
+        <form onsubmit="demoSignIn(event)">
+
+            <label>Email Address</label>
+            <input type="email" id="login-email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="login-password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Sign In</button>
+
+        </form>
+
+        <p>New to FarmTech?</p>
+
+        <button onclick="showCreateAccount()">
+            Create Account
+        </button>
+
+    </section>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- CREATE ACCOUNT SCREEN -->
 
-    <main>
+    <section id="signup-screen" class="auth-card" hidden>
+
+        <h2>Create Your Account</h2>
+        <p>Join the FarmTech community!</p>
+
+        <form onsubmit="demoCreateAccount(event)">
+
+            <label>Full Name</label>
+            <input type="text" id="signup-name"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="signup-email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="signup-password"
+                   placeholder="Create a password"
+                   minlength="8" required>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p>Already have an account?</p>
+
+        <button onclick="showSignIn()">
+            Back to Sign In
+        </button>
+
+    </section>
+
+
+    <!-- FARMTECH DASHBOARD -->
+
+    <section id="dashboard-screen" hidden>
 
         <h2>Welcome to FarmTech!</h2>
-
         <p>Technology for a better farming future.</p>
-
-
-        <!-- MAIN FEATURE BUTTONS -->
 
         <div class="features">
 
-            <button onclick="showMessage('Crop Monitoring')">
+            <button onclick="showFeature('Crop Monitoring')">
                 🌾 Crop Monitoring
             </button>
 
-            <button onclick="showMessage('Smart Irrigation')">
+            <button onclick="showFeature('Smart Irrigation')">
                 💧 Smart Irrigation
             </button>
 
-            <button onclick="showMessage('Weather Updates')">
+            <button onclick="showFeature('Weather Updates')">
                 🌦️ Weather Updates
             </button>
 
-            <button onclick="showMessage('Farm Assistant')">
+            <button onclick="showFeature('Farm Assistant')">
                 🤖 Farm Assistant
             </button>
 
         </div>
 
-
-        <!-- FEATURE MESSAGE -->
-
         <p id="feature-message"></p>
-
-
-        <!-- CROP MONITORING DASHBOARD -->
 
         <section class="crop-dashboard">
 
             <h2>🌾 Crop Monitoring Centre</h2>
 
-            <p>
-                Select a crop to explore its farming information.
-            </p>
+            <p>Select a crop to explore its farming information.</p>
 
             <select id="crop-select">
-
                 <option value="">Choose a crop</option>
-
                 <option value="Wheat">Wheat</option>
-
                 <option value="Rice">Rice</option>
-
                 <option value="Cotton">Cotton</option>
-
                 <option value="Maize">Maize</option>
-
             </select>
-
 
             <button onclick="showCropInfo()">
                 View Crop Information
             </button>
 
-
             <div id="crop-information"></div>
 
         </section>
 
-    </main>
+        <button onclick="showSignIn()">
+            Sign Out
+        </button>
 
+    </section>
 
-    <!-- FOOTER -->
+</main>
 
-    <footer>
-        <p>FarmTech | Built for Indian Agriculture 🇮🇳</p>
-    </footer>
+<footer>
+    <p>FarmTech | Built for Indian Agriculture 🇮🇳</p>
+</footer>
 
-
-    <!-- JAVASCRIPT CONNECTION -->
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
+
