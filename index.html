@@ -111,27 +111,35 @@
 
         <p id="feature-message"></p>
 
-        <section class="crop-dashboard">
+       <div id="crop-screen" hidden>
 
-            <h2>🌾 Crop Monitoring Centre</h2>
+    <div class="crop-dashboard">
 
-            <p>Select a crop to explore its farming information.</p>
+        <h2>🌱 Crop Monitoring Centre</h2>
 
-            <select id="crop-select">
-                <option value="">Choose a crop</option>
-                <option value="Wheat">Wheat</option>
-                <option value="Rice">Rice</option>
-                <option value="Cotton">Cotton</option>
-                <option value="Maize">Maize</option>
-            </select>
+        <p>Select your crop to view useful farming information.</p>
 
-            <button onclick="showCropInfo()">
-                View Crop Information
-            </button>
+        <select id="crop-select">
+            <option value="">Select a crop</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Rice">Rice</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Maize">Maize</option>
+        </select>
 
-            <div id="crop-information"></div>
+        <button onclick="showCropInfo()">
+            View Crop Information
+        </button>
 
-        </section>
+        <div id="crop-information"></div>
+
+        <button onclick="showDashboard()">
+            ← Back to Dashboard
+        </button>
+
+    </div>
+
+</div>
 
         <button onclick="showSignIn()">
             Sign Out
