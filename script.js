@@ -1,297 +1,550 @@
 
-let currentLanguage = "en";
+:root {
+    --green-dark: #17492f;
+    --green: #287747;
+    --green-light: #eaf4e9;
+    --green-pale: #f4f8f2;
+    --text: #26382b;
+    --muted: #68766b;
+    --border: #d9e6d7;
+    --white: #ffffff;
+    --earth: #8a6847;
+    --shadow: 0 8px 25px rgba(27, 67, 39, 0.07);
+}
 
-const translations = {
-    en: {
-        tagline: "Smarter Farming. Stronger India.",
-        language: "Language:",
-        signIn: "Sign In",
-        welcome: "Welcome to FarmTech!",
-        email: "Email Address",
-        password: "Password",
-        emailPlaceholder: "Enter your email",
-        passwordPlaceholder: "Enter your password",
-        noAccount: "Don't have an account?",
-        createAccount: "Create Account",
-        joinFarmTech: "Join the FarmTech community!",
-        fullName: "Full Name",
-        namePlaceholder: "Enter your name",
-        createPasswordPlaceholder: "Create a password",
-        alreadyAccount: "Already have an account?",
-        farmerDashboard: "FARMER DASHBOARD",
-        dashboardTitle: "Welcome to FarmTech",
-        dashboardSubtitle: "Technology, information and support for Indian agriculture.",
-        cropMonitoring: "Crop Monitoring",
-        cropDescription: "Explore information about important crops.",
-        openCentre: "Open Centre",
-        smartIrrigation: "Smart Irrigation",
-        irrigationDescription: "Explore smarter irrigation solutions.",
-        explore: "Explore",
-        weatherUpdates: "Weather Updates",
-        weatherDescription: "View the weather information centre.",
-        farmAssistant: "Farm Assistant",
-        assistantDescription: "Explore helpful farming support.",
-        signOut: "Sign Out",
-        cropCentre: "CROP INFORMATION CENTRE",
-        selectCrop: "Select a crop to view basic information.",
-        chooseCrop: "Choose a crop",
-        wheat: "Wheat",
-        rice: "Rice",
-        cotton: "Cotton",
-        maize: "Maize",
-        viewInformation: "View Crop Information",
-        backDashboard: "Back to Dashboard",
-        weatherCentre: "WEATHER INFORMATION CENTRE",
-        weatherIntro: "Weather information for agricultural planning.",
-        temperature: "Temperature",
-        humidity: "Humidity",
-        rainfall: "Rainfall",
-        conditions: "Weather Conditions",
-        notAvailable: "Not available",
-        weatherNotice: "Live weather data is not connected yet.",
-        footerText: "Technology for Better Farming",
-        selectFirst: "Please select a crop first.",
-        cropInfo: {
-            Wheat: "Wheat is a major Indian crop. It generally grows well in cool weather and well-drained soil.",
-            Rice: "Rice is an important Indian food crop. It generally needs warm weather and plenty of water.",
-            Cotton: "Cotton is an important fibre crop. It generally grows well in warm weather and suitable soil.",
-            Maize: "Maize is a versatile crop. It generally grows well in warm weather and fertile, well-drained soil."
-        },
-        irrigationComing: "Smart Irrigation features are coming soon to FarmTech!",
-        assistantComing: "Farm Assistant features are coming soon to FarmTech!",
-        accountDemo: "Demo account form completed! You can now try the Sign In screen."
-    },
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    hi: {
-        tagline: "स्मार्ट खेती। मजबूत भारत।",
-        language: "भाषा:",
-        signIn: "साइन इन करें",
-        welcome: "FarmTech में आपका स्वागत है!",
-        email: "ईमेल पता",
-        password: "पासवर्ड",
-        emailPlaceholder: "अपना ईमेल दर्ज करें",
-        passwordPlaceholder: "अपना पासवर्ड दर्ज करें",
-        noAccount: "क्या आपका खाता नहीं है?",
-        createAccount: "खाता बनाएँ",
-        joinFarmTech: "FarmTech समुदाय से जुड़ें!",
-        fullName: "पूरा नाम",
-        namePlaceholder: "अपना नाम दर्ज करें",
-        createPasswordPlaceholder: "पासवर्ड बनाएँ",
-        alreadyAccount: "क्या आपका पहले से खाता है?",
-        farmerDashboard: "किसान डैशबोर्ड",
-        dashboardTitle: "FarmTech में आपका स्वागत है",
-        dashboardSubtitle: "भारतीय कृषि के लिए तकनीक, जानकारी और सहायता।",
-        cropMonitoring: "फसल निगरानी",
-        cropDescription: "महत्वपूर्ण फसलों के बारे में जानकारी देखें।",
-        openCentre: "केंद्र खोलें",
-        smartIrrigation: "स्मार्ट सिंचाई",
-        irrigationDescription: "बेहतर सिंचाई के तरीके जानें।",
-        explore: "देखें",
-        weatherUpdates: "मौसम जानकारी",
-        weatherDescription: "मौसम जानकारी केंद्र देखें।",
-        farmAssistant: "कृषि सहायक",
-        assistantDescription: "खेती से जुड़ी उपयोगी सहायता देखें।",
-        signOut: "साइन आउट",
-        cropCentre: "फसल जानकारी केंद्र",
-        selectCrop: "जानकारी देखने के लिए फसल चुनें।",
-        chooseCrop: "फसल चुनें",
-        wheat: "गेहूँ",
-        rice: "चावल",
-        cotton: "कपास",
-        maize: "मक्का",
-        viewInformation: "फसल की जानकारी देखें",
-        backDashboard: "डैशबोर्ड पर वापस जाएँ",
-        weatherCentre: "मौसम जानकारी केंद्र",
-        weatherIntro: "कृषि योजना के लिए मौसम की जानकारी।",
-        temperature: "तापमान",
-        humidity: "नमी",
-        rainfall: "वर्षा",
-        conditions: "मौसम की स्थिति",
-        notAvailable: "उपलब्ध नहीं",
-        weatherNotice: "लाइव मौसम डेटा अभी जुड़ा नहीं है।",
-        footerText: "बेहतर खेती के लिए तकनीक",
-        selectFirst: "कृपया पहले एक फसल चुनें।",
-        cropInfo: {
-            Wheat: "गेहूँ भारत की प्रमुख फसलों में से एक है। यह आमतौर पर ठंडे मौसम और अच्छी जल निकासी वाली मिट्टी में उगता है।",
-            Rice: "चावल भारत की एक महत्वपूर्ण खाद्य फसल है। इसे आमतौर पर गर्म मौसम और पर्याप्त पानी की आवश्यकता होती है।",
-            Cotton: "कपास एक महत्वपूर्ण रेशेदार फसल है। यह आमतौर पर गर्म मौसम और उपयुक्त मिट्टी में उगती है।",
-            Maize: "मक्का एक बहुउपयोगी फसल है। यह आमतौर पर गर्म मौसम और उपजाऊ, अच्छी जल निकासी वाली मिट्टी में उगता है।"
-        },
-        irrigationComing: "स्मार्ट सिंचाई की सुविधाएँ जल्द ही FarmTech में आएँगी!",
-        assistantComing: "कृषि सहायक की सुविधाएँ जल्द ही FarmTech में आएँगी!",
-        accountDemo: "डेमो खाता फ़ॉर्म पूरा हुआ! अब आप साइन इन स्क्रीन आज़मा सकते हैं।"
-    },
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--green-pale);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
-    mr: {
-        tagline: "स्मार्ट शेती. सक्षम भारत.",
-        language: "भाषा:",
-        signIn: "साइन इन करा",
-        welcome: "FarmTech मध्ये आपले स्वागत आहे!",
-        email: "ईमेल पत्ता",
-        password: "पासवर्ड",
-        emailPlaceholder: "तुमचा ईमेल टाका",
-        passwordPlaceholder: "तुमचा पासवर्ड टाका",
-        noAccount: "तुमचे खाते नाही का?",
-        createAccount: "खाते तयार करा",
-        joinFarmTech: "FarmTech समुदायात सामील व्हा!",
-        fullName: "पूर्ण नाव",
-        namePlaceholder: "तुमचे नाव टाका",
-        createPasswordPlaceholder: "पासवर्ड तयार करा",
-        alreadyAccount: "तुमचे आधीच खाते आहे का?",
-        farmerDashboard: "शेतकरी डॅशबोर्ड",
-        dashboardTitle: "FarmTech मध्ये आपले स्वागत आहे",
-        dashboardSubtitle: "भारतीय शेतीसाठी तंत्रज्ञान, माहिती आणि मदत.",
-        cropMonitoring: "पीक निरीक्षण",
-        cropDescription: "महत्त्वाच्या पिकांची माहिती जाणून घ्या.",
-        openCentre: "केंद्र उघडा",
-        smartIrrigation: "स्मार्ट सिंचन",
-        irrigationDescription: "आधुनिक सिंचन पद्धती जाणून घ्या.",
-        explore: "पाहा",
-        weatherUpdates: "हवामान माहिती",
-        weatherDescription: "हवामान माहिती केंद्र पाहा.",
-        farmAssistant: "शेती सहाय्यक",
-        assistantDescription: "शेतीसाठी उपयुक्त मदत जाणून घ्या.",
-        signOut: "साइन आउट करा",
-        cropCentre: "पीक माहिती केंद्र",
-        selectCrop: "माहिती पाहण्यासाठी पीक निवडा.",
-        chooseCrop: "पीक निवडा",
-        wheat: "गहू",
-        rice: "तांदूळ",
-        cotton: "कापूस",
-        maize: "मका",
-        viewInformation: "पिकाची माहिती पाहा",
-        backDashboard: "डॅशबोर्डवर परत जा",
-        weatherCentre: "हवामान माहिती केंद्र",
-        weatherIntro: "शेतीच्या नियोजनासाठी हवामानाची माहिती.",
-        temperature: "तापमान",
-        humidity: "आर्द्रता",
-        rainfall: "पाऊस",
-        conditions: "हवामानाची स्थिती",
-        notAvailable: "उपलब्ध नाही",
-        weatherNotice: "थेट हवामान माहिती अजून जोडलेली नाही.",
-        footerText: "चांगल्या शेतीसाठी तंत्रज्ञान",
-        selectFirst: "कृपया आधी पीक निवडा.",
-        cropInfo: {
-            Wheat: "गहू हे भारतातील प्रमुख पिकांपैकी एक आहे. ते साधारणपणे थंड हवामानात आणि पाण्याचा चांगला निचरा होणाऱ्या जमिनीत वाढते.",
-            Rice: "तांदूळ हे भारतातील महत्त्वाचे अन्नपीक आहे. त्याला साधारणपणे उबदार हवामान आणि भरपूर पाण्याची गरज असते.",
-            Cotton: "कापूस हे महत्त्वाचे तंतू पीक आहे. ते साधारणपणे उबदार हवामानात आणि योग्य जमिनीत वाढते.",
-            Maize: "मका हे बहुउपयोगी पीक आहे. ते साधारणपणे उबदार हवामानात आणि सुपीक, पाण्याचा चांगला निचरा होणाऱ्या जमिनीत वाढते."
-        },
-        irrigationComing: "स्मार्ट सिंचन सुविधा लवकरच FarmTech मध्ये येतील!",
-        assistantComing: "शेती सहाय्यक सुविधा लवकरच FarmTech मध्ये येतील!",
-        accountDemo: "डेमो खाते फॉर्म पूर्ण झाला! आता तुम्ही साइन इन स्क्रीन वापरून पाहू शकता."
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.header {
+    background: var(--green-dark);
+    color: white;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.brand-icon {
+    font-size: 37px;
+}
+
+.brand h1 {
+    font-size: 27px;
+    letter-spacing: 0.3px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #d4e8d6;
+}
+
+.language-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.language-control label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.language-control select {
+    width: auto;
+    min-width: 125px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid #d6e5d5;
+    background: white;
+    color: var(--green-dark);
+    font-weight: bold;
+}
+
+main {
+    width: 90%;
+    max-width: 1120px;
+    margin: 38px auto;
+    flex: 1;
+}
+
+h2 {
+    color: var(--green-dark);
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+p {
+    color: var(--muted);
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.eyebrow.light {
+    color: #c9e6ce;
+}
+
+/* Buttons */
+
+.primary-button,
+.secondary-button,
+.signout-button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.primary-button {
+    background: var(--green);
+    color: white;
+}
+
+.primary-button:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+.secondary-button {
+    background: #e6efe5;
+    color: var(--green-dark);
+    margin-top: 22px;
+}
+
+.secondary-button:hover {
+    background: #d6e7d5;
+}
+
+.signout-button {
+    background: #74503c;
+    color: white;
+}
+
+.signout-button:hover {
+    background: #543725;
+}
+
+.full-button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    color: var(--green);
+    font-weight: bold;
+    padding: 5px;
+}
+
+.link-button:hover {
+    text-decoration: underline;
+}
+
+/* Forms */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 15px auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+}
+
+.auth-icon {
+    font-size: 37px;
+    margin-bottom: 12px;
+}
+
+.auth-card h2 {
+    font-size: 27px;
+}
+
+.auth-card > p {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    color: var(--green-dark);
+    font-weight: bold;
+    font-size: 14px;
+    margin: 14px 0 6px;
+}
+
+input,
+.content-card select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbdacb;
+    border-radius: 7px;
+    background: #fbfdfb;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(40, 119, 71, 0.1);
+}
+
+.switch-text {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 19px;
+}
+
+.demo-note {
+    text-align: center;
+    font-size: 11px;
+    background: #fff7e6;
+    color: #79602d;
+    padding: 9px;
+    border-radius: 6px;
+    margin-top: 18px;
+}
+
+/* Dashboard */
+
+.hero {
+    min-height: 205px;
+    padding: 34px;
+    border-radius: 15px;
+    background: linear-gradient(120deg, #17492f, #2e7547);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.hero h2 {
+    color: white;
+    font-size: 31px;
+    margin-bottom: 9px;
+}
+
+.hero p {
+    color: #e1eee2;
+    max-width: 580px;
+}
+
+.hero-decoration {
+    font-size: 85px;
+    opacity: 0.9;
+}
+
+.section-heading {
+    margin: 32px 0 18px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(27, 67, 39, 0.1);
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.feature-card h3 {
+    color: var(--green-dark);
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.dashboard-bottom {
+    margin-top: 30px;
+    padding: 19px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Information pages */
+
+.content-card {
+    max-width: 760px;
+    margin: 15px auto;
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.content-card h2 {
+    font-size: 26px;
+}
+
+.content-card > p {
+    margin-bottom: 15px;
+}
+
+.content-card > .primary-button {
+    margin-top: 8px;
+}
+
+.result-box {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    border-radius: 7px;
+    padding: 19px;
+    margin-top: 22px;
+    min-height: 65px;
+}
+
+.result-box p {
+    color: #34563a;
+}
+
+.result-box strong {
+    color: var(--green-dark);
+}
+
+.tip-card {
+    background: #fff8e9;
+    padding: 17px;
+    border-radius: 8px;
+    margin-top: 18px;
+    border-left: 4px solid #bd9450;
+}
+
+.tip-card h3 {
+    color: #72552b;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.tip-card p {
+    color: #766548;
+    font-size: 14px;
+}
+
+/* Weather */
+
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 24px 0;
+}
+
+.weather-item {
+    background: var(--green-light);
+    border: 1px solid #dceadc;
+    padding: 20px;
+    border-radius: 9px;
+}
+
+.weather-item span {
+    font-size: 28px;
+}
+
+.weather-item h3 {
+    color: var(--green-dark);
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.weather-item p {
+    font-size: 13px;
+}
+
+.notice {
+    padding: 14px;
+    border-radius: 7px;
+    background: #fff7e6;
+    color: #765b2c;
+    font-size: 13px;
+}
+
+.notice strong {
+    color: #60451d;
+}
+
+/* Farm Assistant */
+
+.suggestions {
+    margin-top: 20px;
+}
+
+.suggestions p {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.suggestions span {
+    display: inline-block;
+    background: #edf4eb;
+    color: var(--green-dark);
+    border-radius: 20px;
+    padding: 5px 12px;
+    margin: 3px;
+    font-size: 12px;
+}
+
+/* Footer */
+
+.footer {
+    background: var(--green-dark);
+    color: white;
+    text-align: center;
+    padding: 23px 15px;
+    margin-top: 25px;
+}
+
+.footer h3 {
+    font-size: 20px;
+}
+
+.footer p {
+    color: #d3e4d5;
+    font-size: 13px;
+}
+
+.footer .copyright {
+    font-size: 11px;
+    margin-top: 9px;
+    color: #a9c9ad;
+}
+
+/* Screen visibility */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    .header {
+        padding: 15px 5%;
+        align-items: flex-start;
+        flex-direction: column;
     }
-};
 
-function applyLanguage() {
-    const words = translations[currentLanguage];
+    .language-control {
+        width: 100%;
+        justify-content: space-between;
+    }
 
-    document.documentElement.lang = currentLanguage;
+    main {
+        width: 92%;
+        margin: 24px auto;
+    }
 
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
+    .hero {
+        padding: 25px;
+        min-height: 180px;
+    }
 
-        if (words[key] !== undefined) {
-            element.textContent = words[key];
-        }
-    });
+    .hero h2 {
+        font-size: 25px;
+    }
 
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-        const key = element.dataset.i18nPlaceholder;
+    .hero-decoration {
+        font-size: 55px;
+    }
 
-        if (words[key] !== undefined) {
-            element.placeholder = words[key];
-        }
-    });
-}
+    .feature-grid,
+    .weather-grid {
+        grid-template-columns: 1fr;
+    }
 
-function changeLanguage(language) {
-    if (!translations[language]) return;
+    .auth-card,
+    .content-card {
+        padding: 22px;
+    }
 
-    currentLanguage = language;
-    applyLanguage();
-
-    // Refresh crop information if a crop is already selected.
-    const crop = document.getElementById("crop-select").value;
-
-    if (crop && !document.getElementById("crop-screen").hidden) {
-        showCropInfo();
+    .dashboard-bottom {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 
-function showScreen(screenId) {
-    const screens = [
-        "signin-screen",
-        "signup-screen",
-        "dashboard-screen",
-        "crop-screen",
-        "weather-screen"
-    ];
-
-    screens.forEach(id => {
-        document.getElementById(id).hidden = id !== screenId;
-    });
-
-    document.getElementById("feature-message").textContent = "";
-}
-
-function showSignIn() {
-    showScreen("signin-screen");
-}
-
-function showCreateAccount() {
-    showScreen("signup-screen");
-}
-
-function demoSignIn(event) {
-    event.preventDefault();
-    showScreen("dashboard-screen");
-}
-
-function demoCreateAccount(event) {
-    event.preventDefault();
-
-    alert(translations[currentLanguage].accountDemo);
-    showSignIn();
-}
-
-function showFeature(featureName) {
-    const words = translations[currentLanguage];
-
-    const messages = {
-        irrigation: words.irrigationComing,
-        assistant: words.assistantComing
-    };
-
-    document.getElementById("feature-message").textContent =
-        messages[featureName] || "";
-}
-
-function showCropDashboard() {
-    document.getElementById("crop-information").textContent = "";
-    showScreen("crop-screen");
-}
-
-function showCropInfo() {
-    const crop = document.getElementById("crop-select").value;
-    const information = document.getElementById("crop-information");
-    const words = translations[currentLanguage];
-
-    if (!crop) {
-        information.textContent = words.selectFirst;
-        return;
+@media (max-width: 380px) {
+    .hero-decoration {
+        display: none;
     }
 
-    information.textContent = words.cropInfo[crop];
+    .brand h1 {
+        font-size: 24px;
+    }
 }
-
-function showWeatherDashboard() {
-    showScreen("weather-screen");
-}
-
-function showDashboard() {
-    showScreen("dashboard-screen");
-}
-
-// Start the website in English.
-applyLanguage();
