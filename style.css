@@ -1,286 +1,532 @@
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+let currentLanguage = "en";
+
+const translations = {
+    en: {
+        tagline: "Smarter Farming. Stronger India.",
+        language: "Language",
+        welcomeLabel: "WELCOME TO FARMTECH",
+        signIn: "Sign In",
+        signInSubtitle: "Access your farming dashboard.",
+        email: "Email Address",
+        emailPlaceholder: "Enter your email",
+        password: "Password",
+        passwordPlaceholder: "Enter your password",
+        noAccount: "Don't have an account?",
+        createAccount: "Create Account",
+        demoNotice: "Demonstration only. Do not enter a real password.",
+        joinLabel: "JOIN OUR COMMUNITY",
+        signupSubtitle: "Start exploring FarmTech.",
+        fullName: "Full Name",
+        namePlaceholder: "Enter your name",
+        createPasswordPlaceholder: "Create a password",
+        alreadyAccount: "Already have an account?",
+        dashboardLabel: "FARMER DASHBOARD",
+        dashboardTitle: "Welcome to FarmTech",
+        dashboardSubtitle: "Technology, information and support for Indian agriculture.",
+        yourTools: "YOUR FARMING TOOLS",
+        exploreServices: "Explore FarmTech",
+        cropMonitoring: "Crop Monitoring",
+        cropDescription: "Learn about crops and their growing conditions.",
+        openCentre: "Open Centre",
+        smartIrrigation: "Smart Irrigation",
+        irrigationDescription: "Explore irrigation methods and water management.",
+        weatherUpdates: "Weather Updates",
+        weatherDescription: "Explore weather information for farming.",
+        farmAssistant: "Farm Assistant",
+        assistantDescription: "Find answers to common farming questions.",
+        dashboardMessage: "Better information can support better farming decisions.",
+        signOut: "Sign Out",
+        cropCentre: "CROP INFORMATION CENTRE",
+        cropIntro: "Select a crop to learn about it.",
+        chooseCropLabel: "Choose a crop",
+        selectCrop: "Select a crop",
+        wheat: "Wheat",
+        rice: "Rice",
+        cotton: "Cotton",
+        maize: "Maize",
+        viewInformation: "View Crop Information",
+        cropHint: "Your crop information will appear here.",
+        irrigationCentre: "SMART IRRIGATION CENTRE",
+        irrigationIntro: "Explore general water management guidance for different crops.",
+        getGuidance: "Get Irrigation Guidance",
+        irrigationHint: "Select a crop to see general irrigation guidance.",
+        waterTipTitle: "💡 Water-saving tip",
+        waterTip: "Check soil moisture and local conditions before watering.",
+        weatherCentre: "WEATHER INFORMATION CENTRE",
+        weatherIntro: "Weather information can help with agricultural planning.",
+        temperature: "Temperature",
+        humidity: "Humidity",
+        rainfall: "Rainfall",
+        conditions: "Weather Conditions",
+        notConnected: "Not connected",
+        weatherNoteTitle: "Important:",
+        weatherNotice: "Live weather data has not been connected yet.",
+        assistantCentre: "FARM SUPPORT CENTRE",
+        assistantIntro: "Ask a question about basic farming topics.",
+        questionLabel: "Your question",
+        questionPlaceholder: "Example: Tell me about wheat",
+        askQuestion: "Ask Question",
+        assistantHint: "Your answer will appear here.",
+        tryTopics: "You can ask about:",
+        topicOne: "Wheat",
+        topicTwo: "Rice",
+        topicThree: "Soil",
+        topicFour: "Water",
+        footerTagline: "Technology for Better Farming",
+        footerRights: "All rights reserved.",
+        backDashboard: "← Back to Dashboard",
+        selectFirst: "Please select a crop first.",
+        enterQuestion: "Please enter a farming question.",
+        noAnswer: "I can currently answer basic questions about wheat, rice, cotton, maize, soil, water and irrigation.",
+        cropInfo: {
+            wheat: "Wheat is a major Indian crop. It generally grows well in cool weather and well-drained soil.",
+            rice: "Rice is an important Indian food crop. It generally needs warm weather and plenty of water.",
+            cotton: "Cotton is an important fibre crop. It generally grows well in warm weather and suitable soil.",
+            maize: "Maize is a versatile crop. It generally grows well in warm weather and fertile, well-drained soil."
+        },
+        irrigationInfo: {
+            wheat: "Wheat needs suitable soil moisture, particularly during important growth stages. Avoid unnecessary watering and consider rainfall and soil conditions.",
+            rice: "Rice cultivation often requires careful water management. Water needs vary with the growing method, soil and crop stage.",
+            cotton: "Cotton needs appropriate soil moisture, especially during growth and flowering. Avoid both water stress and waterlogging.",
+            maize: "Maize needs suitable moisture during establishment, flowering and grain development. Consider soil moisture and local rainfall."
+        },
+        assistantAnswers: {
+            wheat: "Wheat is an important cereal crop. It generally grows well in cool weather and well-drained soil.",
+            rice: "Rice is a major food crop. It generally grows in warm conditions, and its water needs depend on the cultivation method.",
+            cotton: "Cotton is a fibre crop used to make textiles. It generally grows in warm weather and suitable soil.",
+            maize: "Maize is used as food, animal feed and in many industries. It generally grows well in warm conditions.",
+            soil: "Healthy soil supports plant growth. Soil quality depends on its structure, nutrients, organic matter and water conditions. Soil testing can help guide management.",
+            water: "Water is essential for crop growth. Farmers can make informed watering decisions by checking soil moisture, rainfall and crop growth stage.",
+            irrigation: "Common irrigation methods include drip irrigation, sprinkler irrigation and surface irrigation. The suitable method depends on the crop, soil, water availability and local conditions.",
+            pest: "For pest problems, first identify the pest correctly. Follow local agricultural extension advice and use approved management methods."
+        },
+        accountDemo: "Demo account form completed! You can now try the Sign In screen.",
+        signinDemo: "Demo sign-in successful! Welcome to FarmTech."
+    },
+
+    hi: {
+        tagline: "स्मार्ट खेती। मजबूत भारत।",
+        language: "भाषा",
+        welcomeLabel: "FARMTECH में आपका स्वागत है",
+        signIn: "साइन इन करें",
+        signInSubtitle: "अपना कृषि डैशबोर्ड खोलें।",
+        email: "ईमेल पता",
+        emailPlaceholder: "अपना ईमेल दर्ज करें",
+        password: "पासवर्ड",
+        passwordPlaceholder: "अपना पासवर्ड दर्ज करें",
+        noAccount: "क्या आपका खाता नहीं है?",
+        createAccount: "खाता बनाएँ",
+        demoNotice: "यह केवल डेमो है। असली पासवर्ड दर्ज न करें।",
+        joinLabel: "हमारे समुदाय से जुड़ें",
+        signupSubtitle: "FarmTech का उपयोग शुरू करें।",
+        fullName: "पूरा नाम",
+        namePlaceholder: "अपना नाम दर्ज करें",
+        createPasswordPlaceholder: "पासवर्ड बनाएँ",
+        alreadyAccount: "क्या आपका पहले से खाता है?",
+        dashboardLabel: "किसान डैशबोर्ड",
+        dashboardTitle: "FarmTech में आपका स्वागत है",
+        dashboardSubtitle: "भारतीय कृषि के लिए तकनीक, जानकारी और सहायता।",
+        yourTools: "आपके कृषि उपकरण",
+        exploreServices: "FarmTech देखें",
+        cropMonitoring: "फसल निगरानी",
+        cropDescription: "फसलों और उनकी बढ़ने की परिस्थितियों के बारे में जानें।",
+        openCentre: "केंद्र खोलें",
+        smartIrrigation: "स्मार्ट सिंचाई",
+        irrigationDescription: "सिंचाई के तरीकों और जल प्रबंधन के बारे में जानें।",
+        weatherUpdates: "मौसम जानकारी",
+        weatherDescription: "खेती के लिए मौसम की जानकारी देखें।",
+        farmAssistant: "कृषि सहायक",
+        assistantDescription: "खेती से जुड़े सामान्य सवालों के जवाब पाएँ।",
+        dashboardMessage: "बेहतर जानकारी से खेती के बेहतर निर्णय लेने में मदद मिल सकती है।",
+        signOut: "साइन आउट करें",
+        cropCentre: "फसल जानकारी केंद्र",
+        cropIntro: "फसल के बारे में जानने के लिए उसे चुनें।",
+        chooseCropLabel: "फसल चुनें",
+        selectCrop: "फसल चुनें",
+        wheat: "गेहूँ",
+        rice: "चावल",
+        cotton: "कपास",
+        maize: "मक्का",
+        viewInformation: "फसल की जानकारी देखें",
+        cropHint: "फसल की जानकारी यहाँ दिखाई देगी।",
+        irrigationCentre: "स्मार्ट सिंचाई केंद्र",
+        irrigationIntro: "अलग-अलग फसलों के लिए सामान्य जल प्रबंधन की जानकारी देखें।",
+        getGuidance: "सिंचाई मार्गदर्शन प्राप्त करें",
+        irrigationHint: "सिंचाई की जानकारी देखने के लिए फसल चुनें।",
+        waterTipTitle: "💡 पानी बचाने का सुझाव",
+        waterTip: "पानी देने से पहले मिट्टी की नमी और स्थानीय परिस्थितियों की जाँच करें।",
+        weatherCentre: "मौसम जानकारी केंद्र",
+        weatherIntro: "मौसम की जानकारी कृषि योजना बनाने में मदद कर सकती है।",
+        temperature: "तापमान",
+        humidity: "नमी",
+        rainfall: "वर्षा",
+        conditions: "मौसम की स्थिति",
+        notConnected: "जुड़ा नहीं है",
+        weatherNoteTitle: "महत्वपूर्ण:",
+        weatherNotice: "लाइव मौसम डेटा अभी तक नहीं जोड़ा गया है।",
+        assistantCentre: "कृषि सहायता केंद्र",
+        assistantIntro: "खेती से जुड़े सामान्य विषयों पर सवाल पूछें।",
+        questionLabel: "आपका सवाल",
+        questionPlaceholder: "उदाहरण: गेहूँ के बारे में बताएँ",
+        askQuestion: "सवाल पूछें",
+        assistantHint: "आपका जवाब यहाँ दिखाई देगा।",
+        tryTopics: "आप इन विषयों पर पूछ सकते हैं:",
+        topicOne: "गेहूँ",
+        topicTwo: "चावल",
+        topicThree: "मिट्टी",
+        topicFour: "पानी",
+        footerTagline: "बेहतर खेती के लिए तकनीक",
+        footerRights: "सर्वाधिकार सुरक्षित।",
+        backDashboard: "← डैशबोर्ड पर वापस जाएँ",
+        selectFirst: "कृपया पहले एक फसल चुनें।",
+        enterQuestion: "कृपया खेती से जुड़ा सवाल लिखें।",
+        noAnswer: "अभी मैं गेहूँ, चावल, कपास, मक्का, मिट्टी, पानी और सिंचाई के सामान्य सवालों के जवाब दे सकता हूँ।",
+        cropInfo: {
+            wheat: "गेहूँ भारत की प्रमुख फसलों में से एक है। यह आमतौर पर ठंडे मौसम और अच्छी जल निकासी वाली मिट्टी में उगता है।",
+            rice: "चावल भारत की एक महत्वपूर्ण खाद्य फसल है। इसे आमतौर पर गर्म मौसम और पर्याप्त पानी की आवश्यकता होती है।",
+            cotton: "कपास एक महत्वपूर्ण रेशेदार फसल है। यह आमतौर पर गर्म मौसम और उपयुक्त मिट्टी में उगती है।",
+            maize: "मक्का एक बहुउपयोगी फसल है। यह आमतौर पर गर्म मौसम और उपजाऊ, अच्छी जल निकासी वाली मिट्टी में उगता है।"
+        },
+        irrigationInfo: {
+            wheat: "गेहूँ को उपयुक्त मिट्टी की नमी की आवश्यकता होती है, खासकर विकास के महत्वपूर्ण चरणों में। अनावश्यक सिंचाई से बचें और वर्षा तथा मिट्टी की स्थिति पर ध्यान दें।",
+            rice: "धान की खेती में पानी का सही प्रबंधन महत्वपूर्ण है। पानी की आवश्यकता खेती की विधि, मिट्टी और फसल के चरण पर निर्भर करती है।",
+            cotton: "कपास को उचित मिट्टी की नमी चाहिए, खासकर विकास और फूल आने के समय। बहुत अधिक पानी और पानी की कमी दोनों से बचें।",
+            maize: "मक्का को शुरुआती विकास, फूल आने और दाना बनने के समय उचित नमी चाहिए। मिट्टी की नमी और स्थानीय वर्षा पर ध्यान दें।"
+        },
+        assistantAnswers: {
+            wheat: "गेहूँ एक महत्वपूर्ण अनाज की फसल है। यह आमतौर पर ठंडे मौसम और अच्छी जल निकासी वाली मिट्टी में उगता है।",
+            rice: "चावल एक प्रमुख खाद्य फसल है। यह आमतौर पर गर्म मौसम में उगता है। पानी की आवश्यकता खेती की विधि पर निर्भर करती है।",
+            cotton: "कपास एक रेशेदार फसल है जिसका उपयोग कपड़ा बनाने में होता है। यह आमतौर पर गर्म मौसम में उगती है।",
+            maize: "मक्का का उपयोग भोजन, पशु आहार और कई उद्योगों में होता है। यह आमतौर पर गर्म मौसम में अच्छी तरह उगता है।",
+            soil: "स्वस्थ मिट्टी पौधों की वृद्धि में मदद करती है। मिट्टी की गुणवत्ता उसकी संरचना, पोषक तत्वों, जैविक पदार्थ और पानी पर निर्भर करती है। मिट्टी की जाँच उपयोगी हो सकती है।",
+            water: "फसल की वृद्धि के लिए पानी आवश्यक है। किसान मिट्टी की नमी, वर्षा और फसल के विकास चरण को देखकर सिंचाई का निर्णय ले सकते हैं।",
+            irrigation: "सिंचाई के सामान्य तरीकों में ड्रिप, स्प्रिंकलर और सतही सिंचाई शामिल हैं। सही तरीका फसल, मिट्टी और पानी की उपलब्धता पर निर्भर करता है।",
+            pest: "कीट की समस्या होने पर पहले कीट की सही पहचान करें। स्थानीय कृषि विशेषज्ञों की सलाह लें और स्वीकृत नियंत्रण विधियों का उपयोग करें।"
+        },
+        accountDemo: "डेमो खाता फ़ॉर्म पूरा हुआ! अब आप साइन इन स्क्रीन आज़मा सकते हैं।",
+        signinDemo: "डेमो साइन इन सफल हुआ! FarmTech में आपका स्वागत है।"
+    },
+
+    mr: {
+        tagline: "स्मार्ट शेती. सक्षम भारत.",
+        language: "भाषा",
+        welcomeLabel: "FARMTECH मध्ये आपले स्वागत आहे",
+        signIn: "साइन इन करा",
+        signInSubtitle: "तुमचा शेती डॅशबोर्ड उघडा.",
+        email: "ईमेल पत्ता",
+        emailPlaceholder: "तुमचा ईमेल टाका",
+        password: "पासवर्ड",
+        passwordPlaceholder: "तुमचा पासवर्ड टाका",
+        noAccount: "तुमचे खाते नाही का?",
+        createAccount: "खाते तयार करा",
+        demoNotice: "हे फक्त डेमो आहे. खरा पासवर्ड टाकू नका.",
+        joinLabel: "आमच्या समुदायात सामील व्हा",
+        signupSubtitle: "FarmTech वापरण्यास सुरुवात करा.",
+        fullName: "पूर्ण नाव",
+        namePlaceholder: "तुमचे नाव टाका",
+        createPasswordPlaceholder: "पासवर्ड तयार करा",
+        alreadyAccount: "तुमचे आधीच खाते आहे का?",
+        dashboardLabel: "शेतकरी डॅशबोर्ड",
+        dashboardTitle: "FarmTech मध्ये आपले स्वागत आहे",
+        dashboardSubtitle: "भारतीय शेतीसाठी तंत्रज्ञान, माहिती आणि मदत.",
+        yourTools: "तुमची शेती साधने",
+        exploreServices: "FarmTech पाहा",
+        cropMonitoring: "पीक निरीक्षण",
+        cropDescription: "पिके आणि त्यांच्या वाढीच्या परिस्थितीबद्दल जाणून घ्या.",
+        openCentre: "केंद्र उघडा",
+        smartIrrigation: "स्मार्ट सिंचन",
+        irrigationDescription: "सिंचन पद्धती आणि पाणी व्यवस्थापन जाणून घ्या.",
+        weatherUpdates: "हवामान माहिती",
+        weatherDescription: "शेतीसाठी हवामानाची माहिती पाहा.",
+        farmAssistant: "शेती सहाय्यक",
+        assistantDescription: "शेतीविषयक सामान्य प्रश्नांची उत्तरे मिळवा.",
+        dashboardMessage: "योग्य माहितीमुळे शेतीविषयक चांगले निर्णय घेण्यास मदत होऊ शकते.",
+        signOut: "साइन आउट करा",
+        cropCentre: "पीक माहिती केंद्र",
+        cropIntro: "पिकाबद्दल जाणून घेण्यासाठी पीक निवडा.",
+        chooseCropLabel: "पीक निवडा",
+        selectCrop: "पीक निवडा",
+        wheat: "गहू",
+        rice: "तांदूळ",
+        cotton: "कापूस",
+        maize: "मका",
+        viewInformation: "पिकाची माहिती पाहा",
+        cropHint: "पिकाची माहिती येथे दिसेल.",
+        irrigationCentre: "स्मार्ट सिंचन केंद्र",
+        irrigationIntro: "वेगवेगळ्या पिकांसाठी सामान्य पाणी व्यवस्थापनाची माहिती पाहा.",
+        getGuidance: "सिंचन मार्गदर्शन मिळवा",
+        irrigationHint: "सिंचन मार्गदर्शन पाहण्यासाठी पीक निवडा.",
+        waterTipTitle: "💡 पाणी बचतीचा सल्ला",
+        waterTip: "पाणी देण्यापूर्वी जमिनीतील ओलावा आणि स्थानिक परिस्थिती तपासा.",
+        weatherCentre: "हवामान माहिती केंद्र",
+        weatherIntro: "हवामानाची माहिती शेतीचे नियोजन करण्यास मदत करू शकते.",
+        temperature: "तापमान",
+        humidity: "आर्द्रता",
+        rainfall: "पाऊस",
+        conditions: "हवामानाची स्थिती",
+        notConnected: "जोडलेले नाही",
+        weatherNoteTitle: "महत्त्वाचे:",
+        weatherNotice: "थेट हवामान माहिती अजून जोडलेली नाही.",
+        assistantCentre: "शेती सहाय्य केंद्र",
+        assistantIntro: "शेतीशी संबंधित सामान्य विषयांवर प्रश्न विचारा.",
+        questionLabel: "तुमचा प्रश्न",
+        questionPlaceholder: "उदाहरण: गव्हाबद्दल माहिती द्या",
+        askQuestion: "प्रश्न विचारा",
+        assistantHint: "तुमचे उत्तर येथे दिसेल.",
+        tryTopics: "तुम्ही या विषयांवर प्रश्न विचारू शकता:",
+        topicOne: "गहू",
+        topicTwo: "तांदूळ",
+        topicThree: "माती",
+        topicFour: "पाणी",
+        footerTagline: "चांगल्या शेतीसाठी तंत्रज्ञान",
+        footerRights: "सर्व हक्क राखीव.",
+        backDashboard: "← डॅशबोर्डवर परत जा",
+        selectFirst: "कृपया आधी पीक निवडा.",
+        enterQuestion: "कृपया शेतीशी संबंधित प्रश्न लिहा.",
+        noAnswer: "सध्या मी गहू, तांदूळ, कापूस, मका, माती, पाणी आणि सिंचन यांबद्दल सामान्य प्रश्नांची उत्तरे देऊ शकतो.",
+        cropInfo: {
+            wheat: "गहू हे भारतातील प्रमुख पिकांपैकी एक आहे. ते साधारणपणे थंड हवामानात आणि पाण्याचा चांगला निचरा होणाऱ्या जमिनीत वाढते.",
+            rice: "तांदूळ हे भारतातील महत्त्वाचे अन्नपीक आहे. त्याला साधारणपणे उबदार हवामान आणि पुरेशा पाण्याची गरज असते.",
+            cotton: "कापूस हे महत्त्वाचे तंतू पीक आहे. ते साधारणपणे उबदार हवामानात आणि योग्य जमिनीत वाढते.",
+            maize: "मका हे बहुउपयोगी पीक आहे. ते साधारणपणे उबदार हवामानात आणि सुपीक, पाण्याचा चांगला निचरा होणाऱ्या जमिनीत वाढते."
+        },
+        irrigationInfo: {
+            wheat: "गव्हाला योग्य जमिनीतील ओलावा आवश्यक असतो, विशेषतः वाढीच्या महत्त्वाच्या टप्प्यांवर. अनावश्यक पाणी देणे टाळा आणि पाऊस व जमिनीची स्थिती लक्षात घ्या.",
+            rice: "भातशेतीमध्ये पाण्याचे योग्य व्यवस्थापन महत्त्वाचे असते. पाण्याची गरज लागवडीची पद्धत, जमीन आणि पिकाच्या टप्प्यावर अवलंबून असते.",
+            cotton: "कापसाला योग्य जमिनीतील ओलावा आवश्यक असतो, विशेषतः वाढ आणि फुलोऱ्याच्या काळात. जास्त पाणी आणि पाण्याची कमतरता दोन्ही टाळा.",
+            maize: "मक्याला सुरुवातीच्या वाढीच्या, फुलोऱ्याच्या आणि दाणे तयार होण्याच्या काळात योग्य ओलावा आवश्यक असतो. जमिनीतील ओलावा आणि स्थानिक पाऊस लक्षात घ्या."
+        },
+        assistantAnswers: {
+            wheat: "गहू हे महत्त्वाचे तृणधान्य पीक आहे. ते साधारणपणे थंड हवामानात आणि पाण्याचा चांगला निचरा होणाऱ्या जमिनीत वाढते.",
+            rice: "तांदूळ हे प्रमुख अन्नपीक आहे. ते साधारणपणे उबदार हवामानात वाढते. पाण्याची गरज लागवडीच्या पद्धतीवर अवलंबून असते.",
+            cotton: "कापूस हे कापड तयार करण्यासाठी वापरले जाणारे तंतू पीक आहे. ते साधारणपणे उबदार हवामानात वाढते.",
+            maize: "मक्याचा उपयोग अन्न, पशुखाद्य आणि अनेक उद्योगांमध्ये होतो. ते साधारणपणे उबदार हवामानात चांगले वाढते.",
+            soil: "सुपीक माती वनस्पतींच्या वाढीस मदत करते. मातीची गुणवत्ता तिची रचना, पोषक घटक, सेंद्रिय पदार्थ आणि पाण्यावर अवलंबून असते. माती परीक्षण उपयुक्त ठरते.",
+            water: "पिकांच्या वाढीसाठी पाणी आवश्यक आहे. जमिनीतील ओलावा, पाऊस आणि पिकाच्या वाढीचा टप्पा पाहून सिंचनाचा निर्णय घेता येतो.",
+            irrigation: "सिंचनाच्या सामान्य पद्धतींमध्ये ठिबक सिंचन, तुषार सिंचन आणि पाटाने सिंचन यांचा समावेश होतो. योग्य पद्धत पीक, जमीन आणि पाण्याच्या उपलब्धतेवर अवलंबून असते.",
+            pest: "किडीची समस्या असल्यास प्रथम किडीची योग्य ओळख करा. स्थानिक कृषी तज्ज्ञांचा सल्ला घ्या आणि मान्यताप्राप्त नियंत्रण पद्धती वापरा."
+        },
+        accountDemo: "डेमो खाते फॉर्म पूर्ण झाला! आता तुम्ही साइन इन स्क्रीन वापरून पाहू शकता.",
+        signinDemo: "डेमो साइन इन यशस्वी! FarmTech मध्ये आपले स्वागत आहे."
+    }
+};
+
+function applyLanguage() {
+    const words = translations[currentLanguage];
+
+    document.documentElement.lang = currentLanguage;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+
+        if (words[key] !== undefined) {
+            element.textContent = words[key];
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        const key = element.dataset.i18nPlaceholder;
+
+        if (words[key] !== undefined) {
+            element.placeholder = words[key];
+        }
+    });
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f7f0;
-    color: #26382b;
-    line-height: 1.6;
-}
+function changeLanguage(language) {
+    if (!translations[language]) return;
 
-.site-header {
-    background: #17492f;
-    color: white;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
+    currentLanguage = language;
+    applyLanguage();
 
-.brand h1 {
-    font-size: 28px;
-}
-
-.brand p {
-    color: #d4e8d6;
-    font-size: 14px;
-}
-
-.language-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.language-box select {
-    width: auto;
-    background: white;
-    color: #17492f;
-    border: none;
-    font-weight: bold;
-}
-
-main {
-    width: 90%;
-    max-width: 1100px;
-    margin: 45px auto;
-    min-height: 65vh;
-}
-
-h2 {
-    color: #17492f;
-    margin-bottom: 10px;
-}
-
-.auth-card,
-.content-card {
-    background: white;
-    max-width: 500px;
-    margin: 30px auto;
-    padding: 32px;
-    border-radius: 14px;
-    border: 1px solid #d7e5d5;
-    box-shadow: 0 5px 20px rgba(30, 70, 40, 0.08);
-}
-
-.auth-card {
-    max-width: 420px;
-}
-
-.auth-card > p {
-    margin-bottom: 20px;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin: 13px 0 5px;
-}
-
-input,
-select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #b9cdb9;
-    border-radius: 7px;
-    background: #fbfdfb;
-    font-size: 15px;
-    margin-bottom: 12px;
-}
-
-button {
-    background: #237344;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 7px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-}
-
-button:hover {
-    background: #17492f;
-    transform: translateY(-1px);
-}
-
-.auth-card form > button {
-    width: 100%;
-    margin-top: 12px;
-}
-
-.switch-text {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 14px;
-}
-
-.text-button {
-    background: transparent;
-    color: #237344;
-    padding: 4px;
-}
-
-.text-button:hover {
-    background: transparent;
-    color: #17492f;
-    text-decoration: underline;
-    transform: none;
-}
-
-.welcome-section {
-    margin-bottom: 30px;
-}
-
-.eyebrow {
-    color: #56805d;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    margin-bottom: 8px;
-}
-
-.welcome-section h2 {
-    font-size: 30px;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.feature-card {
-    background: white;
-    padding: 25px;
-    border: 1px solid #d7e5d5;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(30, 70, 40, 0.05);
-}
-
-.feature-icon {
-    font-size: 34px;
-    margin-bottom: 10px;
-}
-
-.feature-card h3 {
-    color: #17492f;
-    margin-bottom: 8px;
-}
-
-.feature-card p {
-    margin-bottom: 18px;
-    color: #637166;
-}
-
-.message {
-    margin-top: 20px;
-    color: #237344;
-    font-weight: bold;
-}
-
-.signout-button {
-    margin-top: 25px;
-    background: #6c493b;
-}
-
-.signout-button:hover {
-    background: #503326;
-}
-
-.content-card {
-    max-width: 750px;
-}
-
-.content-card > p {
-    margin-bottom: 15px;
-}
-
-.information-box {
-    background: #edf6eb;
-    border-left: 4px solid #36824c;
-    padding: 18px;
-    margin: 20px 0;
-    border-radius: 6px;
-    min-height: 55px;
-}
-
-.weather-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-    margin: 25px 0;
-}
-
-.weather-item {
-    background: #edf6eb;
-    padding: 20px;
-    border-radius: 9px;
-}
-
-.weather-item span {
-    font-size: 25px;
-}
-
-.weather-item h3 {
-    color: #17492f;
-    margin: 8px 0;
-    font-size: 16px;
-}
-
-.notice {
-    background: #fff7e5;
-    padding: 12px;
-    border-radius: 7px;
-    color: #755a24;
-    font-size: 14px;
-}
-
-.secondary-button {
-    margin-top: 12px;
-}
-
-footer {
-    background: #17492f;
-    color: white;
-    text-align: center;
-    padding: 18px;
-    font-size: 14px;
-}
-
-/* Always respect the HTML hidden attribute. */
-[hidden] {
-    display: none !important;
-}
-
-@media (max-width: 650px) {
-    .site-header {
-        align-items: flex-start;
-        flex-direction: column;
+    // Refresh dynamic content in the selected language.
+    if (!document.getElementById("crop-screen").hidden) {
+        showCropInfo();
     }
 
-    .features,
-    .weather-grid {
-        grid-template-columns: 1fr;
+    if (!document.getElementById("irrigation-screen").hidden) {
+        showIrrigationInfo();
     }
 
-    main {
-        margin: 25px auto;
-    }
+    if (!document.getElementById("assistant-screen").hidden) {
+        const question = document.getElementById("assistant-question").value;
 
-    .auth-card,
-    .content-card {
-        padding: 22px;
-    }
-
-    .welcome-section h2 {
-        font-size: 24px;
+        if (question.trim()) {
+            askFarmAssistant();
+        } else {
+            document.getElementById("assistant-answer").textContent =
+                translations[currentLanguage].assistantHint;
+        }
     }
 }
+
+function showScreen(screenId) {
+    const screens = [
+        "signin-screen",
+        "signup-screen",
+        "dashboard-screen",
+        "crop-screen",
+        "irrigation-screen",
+        "weather-screen",
+        "assistant-screen"
+    ];
+
+    screens.forEach(id => {
+        document.getElementById(id).hidden = id !== screenId;
+    });
+}
+
+function showSignIn() {
+    showScreen("signin-screen");
+}
+
+function showCreateAccount() {
+    showScreen("signup-screen");
+}
+
+function demoSignIn(event) {
+    event.preventDefault();
+
+    showScreen("dashboard-screen");
+    alert(translations[currentLanguage].signinDemo);
+}
+
+function demoCreateAccount(event) {
+    event.preventDefault();
+
+    alert(translations[currentLanguage].accountDemo);
+    showSignIn();
+}
+
+function showDashboard() {
+    showScreen("dashboard-screen");
+}
+
+function showCropDashboard() {
+    document.getElementById("crop-select").value = "";
+    document.getElementById("crop-information").textContent =
+        translations[currentLanguage].cropHint;
+
+    showScreen("crop-screen");
+}
+
+function showCropInfo() {
+    const crop = document.getElementById("crop-select").value;
+    const result = document.getElementById("crop-information");
+    const words = translations[currentLanguage];
+
+    if (!crop) {
+        result.textContent = words.selectFirst;
+        return;
+    }
+
+    result.textContent = words.cropInfo[crop];
+}
+
+function showIrrigationDashboard() {
+    document.getElementById("irrigation-crop").value = "";
+    document.getElementById("irrigation-information").textContent =
+        translations[currentLanguage].irrigationHint;
+
+    showScreen("irrigation-screen");
+}
+
+function showIrrigationInfo() {
+    const crop = document.getElementById("irrigation-crop").value;
+    const result = document.getElementById("irrigation-information");
+    const words = translations[currentLanguage];
+
+    if (!crop) {
+        result.textContent = words.selectFirst;
+        return;
+    }
+
+    result.textContent = words.irrigationInfo[crop];
+}
+
+function showWeatherDashboard() {
+    showScreen("weather-screen");
+}
+
+function showAssistantDashboard() {
+    document.getElementById("assistant-question").value = "";
+    document.getElementById("assistant-answer").textContent =
+        translations[currentLanguage].assistantHint;
+
+    showScreen("assistant-screen");
+}
+
+function askFarmAssistant() {
+    const input = document.getElementById("assistant-question");
+    const result = document.getElementById("assistant-answer");
+
+    const question = input.value.trim().toLowerCase();
+    const words = translations[currentLanguage];
+
+    if (!question) {
+        result.textContent = words.enterQuestion;
+        return;
+    }
+
+    // Recognise common crop and farming topics in all three languages.
+    const topics = [
+        {
+            key: "wheat",
+            words: ["wheat", "गेहूँ", "गहू"]
+        },
+        {
+            key: "rice",
+            words: ["rice", "धान", "चावल", "तांदूळ", "भात"]
+        },
+        {
+            key: "cotton",
+            words: ["cotton", "कपास", "कापूस"]
+        },
+        {
+            key: "maize",
+            words: ["maize", "corn", "मक्का", "मका"]
+        },
+        {
+            key: "soil",
+            words: ["soil", "मिट्टी", "माती", "जमीन"]
+        },
+        {
+            key: "water",
+            words: ["water", "पानी", "पाणी"]
+        },
+        {
+            key: "irrigation",
+            words: ["irrigation", "सिंचाई", "सिंचन", "ड्रिप", "sprinkler"]
+        },
+        {
+            key: "pest",
+            words: ["pest", "कीट", "कीड़ा", "कीड", "किड"]
+        }
+    ];
+
+    const matchedTopic = topics.find(topic =>
+        topic.words.some(word => question.includes(word))
+    );
+
+    if (matchedTopic) {
+        result.textContent = words.assistantAnswers[matchedTopic.key];
+    } else {
+        result.textContent = words.noAnswer;
+    }
+}
+
+// Press Enter to ask the Farm Assistant a question.
+document.getElementById("assistant-question").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            askFarmAssistant();
+        }
+    }
+);
+
+// Start FarmTech in English on the Sign In screen.
+applyLanguage();
+showSignIn();
