@@ -1,1 +1,9 @@
 assets/icons/.gitkeep
+icons/
+├── leaf.svg
+├── tractor.svg
+├── water.svg
+├── weather.svg
+├── soil.svg
+├── marketplace.svg
+└── assistant.svg
