@@ -4,95 +4,240 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FarmTech - Technology for smarter farming and stronger communities.">
   <title>FarmTech | Life of Technology</title>
   <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <div class="logo">🌱 FarmTech</div>
-    <p>Life of Technology</p>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#farming">Farming Technology</a>
-      <a href="#designer">Farm Designer</a>
-      <a href="#assistant">FarmTech AI</a>
-      <a href="#market">Buy & Sell</a>
-    </nav>
-  </header>
 
-  <main>
-    <section id="home" class="hero">
-      <p class="tag">SMARTER FARMING STARTS HERE</p>
-      <h1>Make Your Farm <span>Future-Ready.</span></h1>
-      <p>Technology for every step of your farming journey.</p>
-      <a class="btn" href="#farming">Explore FarmTech</a>
-    </section>
+<header class="header">
+  <a href="#home" class="logo">🌱 FarmTech</a>
 
-    <section id="farming">
-      <h2>Farming Technology</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>🌾 Crop Monitoring</h3>
-          <p>Explore information about wheat, rice, cotton and maize.</p>
-        </article>
-        <article class="card">
-          <h3>💧 Smart Irrigation</h3>
-          <p>Learn about better water management for crops.</p>
-        </article>
-        <article class="card">
-          <h3>☀ Weather Updates</h3>
-          <p>Weather integration coming soon.</p>
-        </article>
-        <article class="card">
-          <h3>🧪 Soil Information</h3>
-          <p>Explore soil types and soil testing basics.</p>
-        </article>
-      </div>
-    </section>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#farming">Farming Technology</a>
+    <a href="#designer">Farm Designer</a>
+    <a href="#assistant">FarmTech AI</a>
+    <a href="#market">Buy & Sell</a>
+  </nav>
+</header>
 
-    <section id="designer">
-      <h2>Farm Designer</h2>
-      <p>Create a simple farm layout.</p>
-      <div class="designer">
-        <div class="tools">
-          <button data-item="🌱 Crop Field">Crop Field</button>
-          <button data-item="🏠 Farmhouse">Farmhouse</button>
-          <button data-item="💧 Water Tank">Water Tank</button>
-          <button data-item="🛣 Road">Road</button>
-          <button id="clear">Clear Layout</button>
-        </div>
-        <div id="canvas">Choose a tool and click here to design your farm.</div>
-      </div>
-    </section>
+<main>
 
-    <section id="assistant">
-      <h2>FarmTech AI</h2>
-      <p>Ask a basic farming question.</p>
-      <div class="assistant">
-        <div id="chat">Hello! Ask me about crops, soil, water or irrigation.</div>
-        <form id="chatForm">
-          <input id="question" placeholder="Type your question..." required>
-          <button class="btn">Send</button>
-        </form>
-      </div>
-    </section>
+<section id="home" class="hero">
+  <div class="hero-content">
+    <p class="tag">SMARTER FARMING STARTS HERE</p>
+    <h1>Make Your Farm <span>Future-Ready.</span></h1>
+    <p>Technology for every step of your farming journey.</p>
+    <a href="#farming" class="btn">Explore FarmTech →</a>
+  </div>
+  <div class="hero-image">🌾</div>
+</section>
 
-    <section id="market">
-      <h2>Buy & Sell</h2>
-      <div class="market">
-        <h3>From the farm to the community.</h3>
-        <p>Explore a future marketplace for fruits, vegetables, grains and dairy products.</p>
-        <h2>🥬 🍎 🌽 🥛</h2>
-        <p>Marketplace coming soon.</p>
-      </div>
-    </section>
-  </main>
+<section id="farming" class="section">
+  <p class="tag">SMART AGRICULTURE</p>
+  <h2>Farming Technology</h2>
+  <p class="section-intro">
+    Explore digital tools and information designed to support modern farming.
+  </p>
 
-  <footer>
-    <h3>🌱 FarmTech</h3>
-    <p>Life of Technology</p>
-    <p>© 2027 FarmTech. Learning prototype.</p>
-  </footer>
+  <div class="grid">
+
+    <article class="card">
+      <div class="card-icon">🌾</div>
+      <h3>Crop Monitoring</h3>
+      <p>Explore useful information about wheat, rice, cotton and maize.</p>
+      <a href="#crops">Explore Crops →</a>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">💧</div>
+      <h3>Smart Irrigation</h3>
+      <p>Learn how to plan irrigation and manage water resources.</p>
+      <a href="#irrigation">Learn More →</a>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">☀️</div>
+      <h3>Weather Updates</h3>
+      <p>Weather information integration is planned for a future update.</p>
+      <span class="coming">Coming Soon</span>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🧪</div>
+      <h3>Soil Information</h3>
+      <p>Understand soil types, soil health and soil testing basics.</p>
+      <a href="#soil">Learn More →</a>
+    </article>
+
+  </div>
+</section>
+
+<section id="crops" class="section alternate">
+  <p class="tag">CROP KNOWLEDGE</p>
+  <h2>Explore Your Crops</h2>
+
+  <div class="grid">
+    <article class="card crop-card">
+      <div class="crop-icon">🌾</div>
+      <h3>Wheat</h3>
+      <p>A major cereal crop used to produce flour and many food products.</p>
+    </article>
+
+    <article class="card crop-card">
+      <div class="crop-icon">🌱</div>
+      <h3>Rice</h3>
+      <p>An important food crop grown using different farming systems.</p>
+    </article>
+
+    <article class="card crop-card">
+      <div class="crop-icon">🌿</div>
+      <h3>Cotton</h3>
+      <p>A commercial crop used in the textile and clothing industries.</p>
+    </article>
+
+    <article class="card crop-card">
+      <div class="crop-icon">🌽</div>
+      <h3>Maize</h3>
+      <p>A versatile crop used for food, animal feed and industry.</p>
+    </article>
+  </div>
+</section>
+
+<section id="irrigation" class="section">
+  <p class="tag">WATER MANAGEMENT</p>
+  <h2>Smart Irrigation</h2>
+  <div class="info-panel">
+    <div class="large-icon">💧</div>
+    <div>
+      <h3>Use Water Wisely</h3>
+      <p>
+        Good irrigation planning considers crop type, soil moisture,
+        crop growth stage, rainfall and water availability.
+      </p>
+      <ul>
+        <li>Understand your crop's water requirements.</li>
+        <li>Monitor soil moisture.</li>
+        <li>Consider local weather conditions.</li>
+        <li>Avoid unnecessary water wastage.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="soil" class="section alternate">
+  <p class="tag">HEALTHY SOIL, HEALTHY FARM</p>
+  <h2>Understand Your Soil</h2>
+  <div class="info-panel">
+    <div class="large-icon">🧪</div>
+    <div>
+      <h3>Soil Testing Matters</h3>
+      <p>
+        Soil testing helps identify nutrient levels, pH and other
+        characteristics that influence crop growth.
+      </p>
+      <p>Testing can help farmers make better-informed soil management decisions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="designer" class="section">
+  <p class="tag">PLAN YOUR FARM</p>
+  <h2>Farm Designer</h2>
+  <p class="section-intro">
+    Create a simple digital layout of your farm by adding different elements.
+  </p>
+
+  <div class="designer">
+    <div class="tools">
+      <button data-item="🌱 Crop Field">🌱 Crop Field</button>
+      <button data-item="🏠 Farmhouse">🏠 Farmhouse</button>
+      <button data-item="💧 Water Tank">💧 Water Tank</button>
+      <button data-item="🛣️ Road">🛣️ Road</button>
+      <button data-item="🌳 Trees">🌳 Trees</button>
+      <button id="clear" class="clear-btn">Clear Layout</button>
+    </div>
+
+    <div id="canvas">
+      <p class="canvas-message">
+        Your farm design will appear here.<br>
+        Select a tool to get started!
+      </p>
+    </div>
+  </div>
+  <p class="small-note">
+    This is a basic 2D layout demo. Saving and advanced 3D planning
+    can be added later.
+  </p>
+</section>
+
+<section id="assistant" class="section alternate">
+  <p class="tag">YOUR DIGITAL FARMING HELPER</p>
+  <h2>FarmTech AI</h2>
+  <p class="section-intro">
+    Ask basic questions about farming and explore the offline demo.
+  </p>
+
+  <div class="assistant">
+    <div id="chat" class="chat">
+      🌱 Hello! Welcome to FarmTech AI.
+      Ask me about crops, soil, water or irrigation.
+    </div>
+
+    <form id="chatForm">
+      <input
+        id="question"
+        type="text"
+        placeholder="Ask a farming question..."
+        required
+      >
+      <button class="btn" type="submit">Send →</button>
+    </form>
+  </div>
+
+  <p class="small-note">
+    FarmTech AI currently uses basic offline keyword matching.
+    It is not connected to an online AI service.
+  </p>
+</section>
+
+<section id="market" class="section">
+  <p class="tag">CONNECTING FARMERS AND FAMILIES</p>
+  <h2>Buy & Sell</h2>
+
+  <div class="market">
+    <div class="market-icons">🥬 🍎 🌽 🥛</div>
+    <h3>From the Farm to the Community.</h3>
+    <p>
+      Discover the vision of a marketplace connecting farmers,
+      farming businesses and families.
+    </p>
+    <div class="market-categories">
+      <span>Fruits</span>
+      <span>Vegetables</span>
+      <span>Grains</span>
+      <span>Dairy</span>
+    </div>
+    <span class="coming">Marketplace Coming Soon</span>
+  </div>
+</section>
+
+<section class="final-banner">
+  <h2>Growing a Smarter Tomorrow.</h2>
+  <p>FarmTech — Life of Technology.</p>
+  <a href="#home" class="btn">Back to Top ↑</a>
+</section>
+
+</main>
+
+<footer>
+  <h3>🌱 FarmTech</h3>
+  <p>Life of Technology</p>
+  <p>© 2027 FarmTech. Learning prototype.</p>
+</footer>
+
 </body>
 </html>
