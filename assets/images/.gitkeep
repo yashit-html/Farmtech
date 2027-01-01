@@ -1,1 +1,11 @@
 assets/images/.gitkeep
+assets/
+└── images/
+    ├── logo.png
+    ├── hero-farm.jpg
+    ├── wheat.jpg
+    ├── rice.jpg
+    ├── cotton.jpg
+    ├── maize.jpg
+    ├── irrigation.jpg
+    └── soil.jpg
