@@ -1,42 +1,81 @@
 
-# FarmTech 🌱
+# 🌱 FarmTech — Life of Technology
 
-**Life of Technology**
+### Technology for Smarter Farming and Stronger Communities
 
-FarmTech is a farming-support website prototype.
+FarmTech is a farming technology platform concept designed to bring modern digital tools and agricultural support together in one place.
 
-## Main Features
+## 🚀 Our Vision
 
-1. Farming Technology
-2. Farm Designer
-3. FarmTech AI
-4. Buy & Sell
+To make farming technology more accessible, useful and understandable for farmers, farmland owners, farming businesses and communities.
 
-## Technologies
+## 🌿 Main Features
+
+### 1. Farming Technology
+- Crop information and monitoring concepts
+- Smart irrigation guidance
+- Soil information
+- Weather integration planned
+
+### 2. Farm Designer
+- Interactive 2D farm layout prototype
+- Add crop fields, farmhouses, water tanks and roads
+- Clear and redesign the layout
+
+### 3. FarmTech AI
+- Basic offline farming question-and-answer demo
+- Information about crops, soil, irrigation and pests
+- Future scope for an online AI assistant
+
+### 4. Buy & Sell
+- Planned agricultural marketplace
+- Fruits, vegetables, grains and dairy products
+- Future connection between farmers and customers
+
+## 🌍 Language Support
+
+Planned languages:
+- English
+- Hindi
+- Marathi
+
+## 🎨 Brand Colours
+
+| Colour | Hex Code |
+|---|---|
+| Forest Green | #123D2B |
+| Lime Green | #A3E635 |
+| White | #FFFFFF |
+| Charcoal | #202824 |
+| Silver | #C7D0CB |
+
+## 🛠️ Technologies
 
 - HTML
 - CSS
 - JavaScript
 
-## Run the Project
+## 📁 Project Structure
 
-1. Download the project.
-2. Open the folder in VS Code.
-3. Open index.html in your browser.
+```text
+Farmtech/
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+├── .gitignore
+└── assets/
+    ├── images/
+    └── icons/
+```
 
-## Current Limitations
+## 📌 Project Status
 
-- AI is an offline demo.
-- Weather is not connected.
-- Marketplace is a preview.
-- No login or payment system yet.
+FarmTech is currently a front-end learning prototype.
+Some features are demonstrations, while live weather,
+online AI, accounts and marketplace transactions
+are planned for future development.
 
-## Future Plans
+## 🌱 FarmTech
 
-- Live weather updates
-- Full multilingual support
-- 3D Farm Designer
-- Real AI integration
-- Farmer marketplace
-
-© 2027 FarmTech
+**Life of Technology.**
