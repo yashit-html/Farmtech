@@ -2,370 +2,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#17492f">
-    <title>FarmTech | Smarter Farming. Stronger India.</title>
-    <link rel="stylesheet" href="style.css?v=6">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmTech | Life of Technology</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <header>
+    <div class="logo">🌱 FarmTech</div>
+    <p>Life of Technology</p>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#farming">Farming Technology</a>
+      <a href="#designer">Farm Designer</a>
+      <a href="#assistant">FarmTech AI</a>
+      <a href="#market">Buy & Sell</a>
+    </nav>
+  </header>
 
-<header class="header">
-    <a href="#" class="brand" onclick="showDashboard(); return false;">
-        <span class="brand-icon">🌱</span>
-        <div>
-            <h1>FarmTech</h1>
-            <p data-i18n="tagline">Smarter Farming. Stronger India.</p>
+  <main>
+    <section id="home" class="hero">
+      <p class="tag">SMARTER FARMING STARTS HERE</p>
+      <h1>Make Your Farm <span>Future-Ready.</span></h1>
+      <p>Technology for every step of your farming journey.</p>
+      <a class="btn" href="#farming">Explore FarmTech</a>
+    </section>
+
+    <section id="farming">
+      <h2>Farming Technology</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>🌾 Crop Monitoring</h3>
+          <p>Explore information about wheat, rice, cotton and maize.</p>
+        </article>
+        <article class="card">
+          <h3>💧 Smart Irrigation</h3>
+          <p>Learn about better water management for crops.</p>
+        </article>
+        <article class="card">
+          <h3>☀ Weather Updates</h3>
+          <p>Weather integration coming soon.</p>
+        </article>
+        <article class="card">
+          <h3>🧪 Soil Information</h3>
+          <p>Explore soil types and soil testing basics.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="designer">
+      <h2>Farm Designer</h2>
+      <p>Create a simple farm layout.</p>
+      <div class="designer">
+        <div class="tools">
+          <button data-item="🌱 Crop Field">Crop Field</button>
+          <button data-item="🏠 Farmhouse">Farmhouse</button>
+          <button data-item="💧 Water Tank">Water Tank</button>
+          <button data-item="🛣 Road">Road</button>
+          <button id="clear">Clear Layout</button>
         </div>
-    </a>
+        <div id="canvas">Choose a tool and click here to design your farm.</div>
+      </div>
+    </section>
 
-    <div class="language-control">
-        <label for="language-select" data-i18n="language">Language</label>
-        <select id="language-select" onchange="changeLanguage(this.value)">
-            <option value="en">English</option>
-            <option value="hi">हिन्दी</option>
-            <option value="mr">मराठी</option>
-        </select>
-    </div>
-</header>
-
-<main>
-
-    <!-- SIGN IN -->
-    <section id="signin-screen" class="auth-card">
-        <div class="auth-icon">🌾</div>
-        <p class="eyebrow" data-i18n="welcomeLabel">WELCOME TO FARMTECH</p>
-        <h2 data-i18n="signIn">Sign In</h2>
-        <p data-i18n="signInSubtitle">Access your farming dashboard.</p>
-
-        <form onsubmit="demoSignIn(event)">
-            <label for="signin-email" data-i18n="email">Email Address</label>
-            <input id="signin-email" type="email"
-                   data-i18n-placeholder="emailPlaceholder"
-                   placeholder="Enter your email" required>
-
-            <label for="signin-password" data-i18n="password">Password</label>
-            <input id="signin-password" type="password"
-                   data-i18n-placeholder="passwordPlaceholder"
-                   placeholder="Enter your password"
-                   minlength="8" required>
-
-            <button class="primary-button full-button" type="submit"
-                    data-i18n="signIn">Sign In</button>
+    <section id="assistant">
+      <h2>FarmTech AI</h2>
+      <p>Ask a basic farming question.</p>
+      <div class="assistant">
+        <div id="chat">Hello! Ask me about crops, soil, water or irrigation.</div>
+        <form id="chatForm">
+          <input id="question" placeholder="Type your question..." required>
+          <button class="btn">Send</button>
         </form>
-
-        <p class="switch-text">
-            <span data-i18n="noAccount">Don't have an account?</span>
-            <button type="button" class="link-button"
-                    onclick="showCreateAccount()" data-i18n="createAccount">
-                Create Account
-            </button>
-        </p>
-
-        <p class="demo-note" data-i18n="demoNotice">
-            Demonstration only. Do not enter a real password.
-        </p>
+      </div>
     </section>
 
-    <!-- CREATE ACCOUNT -->
-    <section id="signup-screen" class="auth-card" hidden>
-        <div class="auth-icon">👨‍🌾</div>
-        <p class="eyebrow" data-i18n="joinLabel">JOIN OUR COMMUNITY</p>
-        <h2 data-i18n="createAccount">Create Account</h2>
-        <p data-i18n="signupSubtitle">Start exploring FarmTech.</p>
-
-        <form onsubmit="demoCreateAccount(event)">
-            <label for="signup-name" data-i18n="fullName">Full Name</label>
-            <input id="signup-name" type="text"
-                   data-i18n-placeholder="namePlaceholder"
-                   placeholder="Enter your name" required>
-
-            <label for="signup-email" data-i18n="email">Email Address</label>
-            <input id="signup-email" type="email"
-                   data-i18n-placeholder="emailPlaceholder"
-                   placeholder="Enter your email" required>
-
-            <label for="signup-password" data-i18n="password">Password</label>
-            <input id="signup-password" type="password"
-                   data-i18n-placeholder="createPasswordPlaceholder"
-                   placeholder="Create a password"
-                   minlength="8" required>
-
-            <button class="primary-button full-button" type="submit"
-                    data-i18n="createAccount">Create Account</button>
-        </form>
-
-        <p class="switch-text">
-            <span data-i18n="alreadyAccount">Already have an account?</span>
-            <button type="button" class="link-button"
-                    onclick="showSignIn()" data-i18n="signIn">Sign In</button>
-        </p>
-
-        <p class="demo-note" data-i18n="demoNotice">
-            Demonstration only. Do not enter a real password.
-        </p>
+    <section id="market">
+      <h2>Buy & Sell</h2>
+      <div class="market">
+        <h3>From the farm to the community.</h3>
+        <p>Explore a future marketplace for fruits, vegetables, grains and dairy products.</p>
+        <h2>🥬 🍎 🌽 🥛</h2>
+        <p>Marketplace coming soon.</p>
+      </div>
     </section>
+  </main>
 
-    <!-- MAIN DASHBOARD -->
-    <section id="dashboard-screen" hidden>
-        <div class="hero">
-            <div>
-                <p class="eyebrow light" data-i18n="dashboardLabel">
-                    FARMER DASHBOARD
-                </p>
-                <h2 data-i18n="dashboardTitle">Welcome to FarmTech</h2>
-                <p data-i18n="dashboardSubtitle">
-                    Technology, information and support for Indian agriculture.
-                </p>
-            </div>
-            <div class="hero-decoration">🌾</div>
-        </div>
-
-        <div class="section-heading">
-            <div>
-                <p class="eyebrow" data-i18n="yourTools">YOUR FARMING TOOLS</p>
-                <h2 data-i18n="exploreServices">Explore FarmTech</h2>
-            </div>
-        </div>
-
-        <div class="feature-grid">
-
-            <article class="feature-card">
-                <div class="feature-icon">🌾</div>
-                <h3 data-i18n="cropMonitoring">Crop Monitoring</h3>
-                <p data-i18n="cropDescription">
-                    Learn about crops and their growing conditions.
-                </p>
-                <button class="primary-button" type="button"
-                        onclick="showCropDashboard()" data-i18n="openCentre">
-                    Open Centre
-                </button>
-            </article>
-
-            <article class="feature-card">
-                <div class="feature-icon">💧</div>
-                <h3 data-i18n="smartIrrigation">Smart Irrigation</h3>
-                <p data-i18n="irrigationDescription">
-                    Explore irrigation methods and water management.
-                </p>
-                <button class="primary-button" type="button"
-                        onclick="showIrrigationDashboard()" data-i18n="openCentre">
-                    Open Centre
-                </button>
-            </article>
-
-            <article class="feature-card">
-                <div class="feature-icon">🌦️</div>
-                <h3 data-i18n="weatherUpdates">Weather Updates</h3>
-                <p data-i18n="weatherDescription">
-                    Explore weather information for farming.
-                </p>
-                <button class="primary-button" type="button"
-                        onclick="showWeatherDashboard()" data-i18n="openCentre">
-                    Open Centre
-                </button>
-            </article>
-
-            <article class="feature-card">
-                <div class="feature-icon">🤖</div>
-                <h3 data-i18n="farmAssistant">Farm Assistant</h3>
-                <p data-i18n="assistantDescription">
-                    Find answers to common farming questions.
-                </p>
-                <button class="primary-button" type="button"
-                        onclick="showAssistantDashboard()" data-i18n="openCentre">
-                    Open Centre
-                </button>
-            </article>
-
-        </div>
-
-        <div class="dashboard-bottom">
-            <p data-i18n="dashboardMessage">
-                Better information can support better farming decisions.
-            </p>
-            <button type="button" class="signout-button"
-                    onclick="showSignIn()" data-i18n="signOut">
-                Sign Out
-            </button>
-        </div>
-    </section>
-
-    <!-- CROP MONITORING -->
-    <section id="crop-screen" class="content-card" hidden>
-        <p class="eyebrow" data-i18n="cropCentre">CROP INFORMATION CENTRE</p>
-        <h2>🌾 <span data-i18n="cropMonitoring">Crop Monitoring</span></h2>
-        <p data-i18n="cropIntro">Select a crop to learn about it.</p>
-
-        <label for="crop-select" data-i18n="chooseCropLabel">Choose a crop</label>
-        <select id="crop-select">
-            <option value="" data-i18n="selectCrop">Select a crop</option>
-            <option value="wheat" data-i18n="wheat">Wheat</option>
-            <option value="rice" data-i18n="rice">Rice</option>
-            <option value="cotton" data-i18n="cotton">Cotton</option>
-            <option value="maize" data-i18n="maize">Maize</option>
-        </select>
-
-        <button type="button" class="primary-button"
-                onclick="showCropInfo()" data-i18n="viewInformation">
-            View Crop Information
-        </button>
-
-        <div id="crop-information" class="result-box" aria-live="polite">
-            <p data-i18n="cropHint">Your crop information will appear here.</p>
-        </div>
-
-        <button type="button" class="secondary-button"
-                onclick="showDashboard()" data-i18n="backDashboard">
-            ← Back to Dashboard
-        </button>
-    </section>
-
-    <!-- SMART IRRIGATION -->
-    <section id="irrigation-screen" class="content-card" hidden>
-        <p class="eyebrow" data-i18n="irrigationCentre">
-            SMART IRRIGATION CENTRE
-        </p>
-        <h2>💧 <span data-i18n="smartIrrigation">Smart Irrigation</span></h2>
-        <p data-i18n="irrigationIntro">
-            Explore general water management guidance for different crops.
-        </p>
-
-        <label for="irrigation-crop" data-i18n="chooseCropLabel">
-            Choose a crop
-        </label>
-        <select id="irrigation-crop">
-            <option value="" data-i18n="selectCrop">Select a crop</option>
-            <option value="wheat" data-i18n="wheat">Wheat</option>
-            <option value="rice" data-i18n="rice">Rice</option>
-            <option value="cotton" data-i18n="cotton">Cotton</option>
-            <option value="maize" data-i18n="maize">Maize</option>
-        </select>
-
-        <button type="button" class="primary-button"
-                onclick="showIrrigationInfo()" data-i18n="getGuidance">
-            Get Irrigation Guidance
-        </button>
-
-        <div id="irrigation-information" class="result-box" aria-live="polite">
-            <p data-i18n="irrigationHint">
-                Select a crop to see general irrigation guidance.
-            </p>
-        </div>
-
-        <div class="tip-card">
-            <h3 data-i18n="waterTipTitle">💡 Water-saving tip</h3>
-            <p data-i18n="waterTip">
-                Check soil moisture and local conditions before watering.
-            </p>
-        </div>
-
-        <button type="button" class="secondary-button"
-                onclick="showDashboard()" data-i18n="backDashboard">
-            ← Back to Dashboard
-        </button>
-    </section>
-
-    <!-- WEATHER CENTRE -->
-    <section id="weather-screen" class="content-card" hidden>
-        <p class="eyebrow" data-i18n="weatherCentre">
-            WEATHER INFORMATION CENTRE
-        </p>
-        <h2>🌦️ <span data-i18n="weatherUpdates">Weather Updates</span></h2>
-        <p data-i18n="weatherIntro">
-            Weather information can help with agricultural planning.
-        </p>
-
-        <div class="weather-grid">
-            <article class="weather-item">
-                <span>🌡️</span>
-                <h3 data-i18n="temperature">Temperature</h3>
-                <p data-i18n="notConnected">Not connected</p>
-            </article>
-
-            <article class="weather-item">
-                <span>💧</span>
-                <h3 data-i18n="humidity">Humidity</h3>
-                <p data-i18n="notConnected">Not connected</p>
-            </article>
-
-            <article class="weather-item">
-                <span>🌧️</span>
-                <h3 data-i18n="rainfall">Rainfall</h3>
-                <p data-i18n="notConnected">Not connected</p>
-            </article>
-
-            <article class="weather-item">
-                <span>☁️</span>
-                <h3 data-i18n="conditions">Weather Conditions</h3>
-                <p data-i18n="notConnected">Not connected</p>
-            </article>
-        </div>
-
-        <div class="notice">
-            <strong data-i18n="weatherNoteTitle">Important:</strong>
-            <span data-i18n="weatherNotice">
-                Live weather data has not been connected yet.
-            </span>
-        </div>
-
-        <button type="button" class="secondary-button"
-                onclick="showDashboard()" data-i18n="backDashboard">
-            ← Back to Dashboard
-        </button>
-    </section>
-
-    <!-- FARM ASSISTANT -->
-    <section id="assistant-screen" class="content-card" hidden>
-        <p class="eyebrow" data-i18n="assistantCentre">
-            FARM SUPPORT CENTRE
-        </p>
-        <h2>🤖 <span data-i18n="farmAssistant">Farm Assistant</span></h2>
-        <p data-i18n="assistantIntro">
-            Ask a question about basic farming topics.
-        </p>
-
-        <label for="assistant-question" data-i18n="questionLabel">
-            Your question
-        </label>
-
-        <input id="assistant-question" type="text"
-               data-i18n-placeholder="questionPlaceholder"
-               placeholder="Example: Tell me about wheat">
-
-        <button type="button" class="primary-button"
-                onclick="askFarmAssistant()" data-i18n="askQuestion">
-            Ask Question
-        </button>
-
-        <div id="assistant-answer" class="result-box" aria-live="polite">
-            <p data-i18n="assistantHint">
-                Your answer will appear here.
-            </p>
-        </div>
-
-        <div class="suggestions">
-            <p data-i18n="tryTopics">You can ask about:</p>
-            <span data-i18n="topicOne">Wheat</span>
-            <span data-i18n="topicTwo">Rice</span>
-            <span data-i18n="topicThree">Soil</span>
-            <span data-i18n="topicFour">Water</span>
-        </div>
-
-        <button type="button" class="secondary-button"
-                onclick="showDashboard()" data-i18n="backDashboard">
-            ← Back to Dashboard
-        </button>
-    </section>
-
-</main>
-
-<footer class="footer">
+  <footer>
     <h3>🌱 FarmTech</h3>
-    <p data-i18n="footerTagline">Technology for Better Farming</p>
-    <p class="copyright">© 2026 FarmTech. <span data-i18n="footerRights">All rights reserved.</span></p>
-</footer>
-
-<script src="script.js"></script>
+    <p>Life of Technology</p>
+    <p>© 2027 FarmTech. Learning prototype.</p>
+  </footer>
 </body>
 </html>
